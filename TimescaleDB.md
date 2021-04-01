@@ -1,0 +1,1 @@
+PostgreSQL with TimescaleDB and pg_cron extensions
