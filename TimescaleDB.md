@@ -33,7 +33,7 @@ $ psql -U postgres
 CREATE DATABASE smartmeter;
 ```
 
-Load the tables from the file [smartmeter.sql](fdsfas):
+Load the tables from the file [smartmeter.sql](https://github.com/ahpohl/smartmeter/blob/master/resources/postgres/smartmeter.sql):
 ```
 $ psql -U postgres < smartmeter.sql
 ```
@@ -63,7 +63,7 @@ smartmeter=# \dt
 
 ## Aggregates
 
-TimescaleDB allows to aggregate data into smaller time chunks using continuous aggregate queries. Create hourly and daily aggregate queries using the SQL script [aggregates.sql](dsfdfsf):
+TimescaleDB allows to aggregate data into smaller time chunks using continuous aggregate queries. Create hourly and daily aggregate queries using the SQL script [aggregates.sql](https://github.com/ahpohl/smartmeter/blob/master/resources/postgres/aggregates.sql):
 
 ```
 $ psql -U postgres < aggregates.sql
@@ -118,6 +118,7 @@ FROM timescaledb_information.continuous_aggregates ca
   INNER JOIN timescaledb_information.jobs j 
     ON ca.materialization_hypertable_name = j.hypertable_name
   WHERE view_name = 'cagg_hourly';
+
   view_name  | schedule_interval | start_offset | end_offset |          next_start           | materialization_hypertable_name 
 -------------+-------------------+--------------+------------+-------------------------------+---------------------------------
  cagg_hourly | 1 day             |              |            | 2021-04-01 22:02:19.59859+02  | _materialized_hypertable_2
@@ -136,7 +137,7 @@ smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_on
 
 ## Materialized views
 
-Due to limitations of aggreagate queries, it is not allowed to calculate the bill on the fly and join external tables. Therefore the daily aggregate is not queried directly, but a standard materialized view is created instead. Create daily and monthly views using the SQL script [views.sql](hhihuh):
+Due to limitations of aggreagate queries, it is not allowed to calculate the bill on the fly and join external tables. Therefore the daily aggregate is not queried directly, but a standard materialized view is created instead. Create daily and monthly views using the SQL script [views.sql](https://github.com/ahpohl/smartmeter/blob/master/resources/postgres/views.sql):
 
 ```
 $ psql -U postgres < views.sql
@@ -183,7 +184,7 @@ Create a new database `pg_cron` which stores the job schedule:
 postgres=# CREATE database pg_cron;
 ```
 
-Create jobs for updating the materialized views and to regularly purge the cron log using the SQL script [pg_cron.sql](dsdff):
+Create jobs for updating the materialized views and to regularly purge the cron log using the SQL script [pg_cron.sql](https://github.com/ahpohl/smartmeter/blob/master/resources/postgres/pg_cron.sql):
 
 ```
 $ psql -U postgres < pg_cron.sql
