@@ -1,1 +1,0 @@
-Schematic, PCB layout, PCB manufacturing process, Easy Basiszähler smart energy monitor
