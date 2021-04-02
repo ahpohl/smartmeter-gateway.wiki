@@ -1,1 +1,0 @@
-Smartmeter daemon
