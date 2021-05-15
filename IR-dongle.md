@@ -1,4 +1,4 @@
-# Infrared hardware to read Smartmeter IR signal
+# Infrared dongle to read Smartmeter IR signal
 
 ## Eagle schematic
 
