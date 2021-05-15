@@ -1,5 +1,7 @@
 # Infrared dongle to read Smartmeter IR signal
 
+## Schematic and board layout
+
 The schematic is based on the FT232RL USB to UART protocol converter chip from FTDI [ref]. Initially I used the MCP2221 UART/I2C brigde from Microchip (in DIP package) [ref] until I found out that it doesn't support the required 7-bit data mode. The OD-type Smartmeter installed in my house sends data with the following parameters:
 
 * baud rate: 9600
