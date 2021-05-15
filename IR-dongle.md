@@ -2,7 +2,7 @@
 
 ## Schematic and board layout
 
-The schematic is based on the [FT232RL USB to UART](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/FT232R_v104.pdf) protocol converter chip from FTDI. Initially I used the [MCP2221 I2C/UART USB bridge](https://www.microchip.com/wwwproducts/en/MCP2221) from Microchip (in DIP package) until I found out that it doesn't support the required 7-bit data mode. The OD-type Smartmeter installed in my house sends data with the following parameters:
+The schematic is based on the [FT232RL](https://ftdichip.com/products/ft232rl/) USB full speed to serial UART protocol converter chip from FTDI. Initially I used the [MCP2221](https://www.microchip.com/wwwproducts/en/MCP2221) I2C/UART USB bridge from Microchip (in DIP package) until I found out that it doesn't support the required 7-bit data mode. The OD-type Smartmeter installed in my house sends data with the following parameters:
 
 * baud rate: 9600
 * data bits: 7
