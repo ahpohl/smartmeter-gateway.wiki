@@ -15,7 +15,32 @@ Initially I used the [MCP2221](https://www.microchip.com/wwwproducts/en/MCP2221)
 * parity: even
 * stop bits: 1
 
-The bill of materials is given in table 1. [ref bill of materials]. Most parts were purchased from Reichelt Electronik.
+The bill of materials, parts were purchased from [Reichelt Electronik](https://www.reichelt.de/):
+
+| Quantity | Type | Package| Supplier | Order No. |  
+|---|---|---|---|
+|1 |RS232-Interface-Brücke, USB zu UART|	SSOP-28|	FT 232 RL
+|1|	Operationsverstärker, Quad, 1.2 MHz|	DIP-14	|	LM 324 N
+|1|	IC-Sockel, 14-polig, superflach, gedreht, vergold|	DIP-14|	GS 14P
+|1|	Stiftleiste, 40-polig, Raster 2,54mm|	RM2.54	|	BKL 10120206
+|1|	USB-Einbaubuchse, Serie B, gew., Printmontage|	USB-B |	USB BW
+|1|	Einstellpotentiometer, liegend, 10 kOhm, 10 mm|		|	PT 10-L 10K
+|1|	Fototransistor, NPN, 730...1120nm, 24°|	THT-3mm	|	SFH 309 FA
+|1|	LED, 5 mm, bedrahtet, grün, 20 mcd, 30°|	THT-5mm	|	KBT L-7113GD
+|1|	Bipolartransistor, NPN, 45V, 0,8A, 0,625W|	TO-92	|	BC 337-25
+|1|	EMV Ferrit-Entstörfilter axial, 90 Ohm @ 100 MHz|	|	BEAD 4-90
+|1|	Folienkondensator, 10nF, 250V, 100°C|	RM5.0	|MMK 10N 250
+|3|	Keramik-Kondensator 100N|	RM5.0	|KERKO 100N
+|1|	Keramik-Kondensator 10N	| RM2.5| |KERKO 10N
+|1|	Elko, radial, 4,7 µF, 50 V, RM 2,5, 85°C, 2000 h, 20%|	RM2.5	|	M-A 4,7U 50-2
+|2|	Elko, radial, 1,0 µF, 250 V, RM 2,5, 85°C, 2000h, 20%|		|	M-A 1,0U 250
+|1|	Widerstand, Metallschicht, 2,0 MOhm, 0207, 0,6 W, 1%|	0207	|	METALL 2,00M
+|1|	Widerstand, Metallschicht, 100 kOhm, 0207, 0,6 W, 1%|	0207	|	METALL 100K
+|3|	Widerstand, Metallschicht, 13,0 kOhm, 0,6 W, 1%|	0207	| METALL 13,0K
+|1|	Widerstand, Metallschicht, 10,0 kOhm, 0,6 W, 1%|	0207	| METALL 10,0K
+|1|	Widerstand, Metallschicht, 270 Ohm, 0,6 W, 1%|	0207		| METALL 270
+|1|	Kunststoffgehäuse, 129 x 40 x 26 mm|		|	SP 2090 SW
+|1|	Fotoplatine, einseitig, 160x100mm, 1,5mm, 35µ|		| BEL 160X100-1
 
 ## PCB process
 
