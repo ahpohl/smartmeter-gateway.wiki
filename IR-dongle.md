@@ -17,11 +17,12 @@ Initially I used the [MCP2221](https://www.microchip.com/wwwproducts/en/MCP2221)
 
 The bill of materials, parts were purchased from [Reichelt Electronik](https://www.reichelt.de/):
 
+
 | Quantity | Type | Package| Supplier | Order No. |  
 |---|---|---|---|
-|1 |RS232-Interface-Brücke, USB zu UART|	SSOP-28|	FT 232 RL
-|1|	Operationsverstärker, Quad, 1.2 MHz|	DIP-14	|	LM 324 N
-|1|	IC-Sockel, 14-polig, superflach, gedreht, vergold|	DIP-14|	GS 14P
+|1|     RS232-Interface-Brücke, USB zu UART|	SSOP-28|	FT 232 RL
+|1|	Operationsverstärker, Quad, 1.2 MHz|	DIP-14 |	LM 324 N
+|1|	IC-Sockel, 14-polig, superflach, gedreht, vergold| DIP-14|	GS 14P
 |1|	Stiftleiste, 40-polig, Raster 2,54mm|	RM2.54	|	BKL 10120206
 |1|	USB-Einbaubuchse, Serie B, gew., Printmontage|	USB-B |	USB BW
 |1|	Einstellpotentiometer, liegend, 10 kOhm, 10 mm|		|	PT 10-L 10K
@@ -41,6 +42,7 @@ The bill of materials, parts were purchased from [Reichelt Electronik](https://w
 |1|	Widerstand, Metallschicht, 270 Ohm, 0,6 W, 1%|	0207		| METALL 270
 |1|	Kunststoffgehäuse, 129 x 40 x 26 mm|		|	SP 2090 SW
 |1|	Fotoplatine, einseitig, 160x100mm, 1,5mm, 35µ|		| BEL 160X100-1
+
 
 ## PCB process
 
