@@ -2,14 +2,16 @@
 
 ## Schematic and board layout
 
-The schematic is based on the FT232RL USB to UART protocol converter chip from FTDI [ref]. Initially I used the MCP2221 UART/I2C brigde from Microchip (in DIP package) [ref] until I found out that it doesn't support the required 7-bit data mode. The OD-type Smartmeter installed in my house sends data with the following parameters:
+The schematic is based on the [FT232RL USB to UART](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/FT232R_v104.pdf) protocol converter chip from FTDI. Initially I used the [MCP2221 I2C/UART USB bridge](https://www.microchip.com/wwwproducts/en/MCP2221) from Microchip (in DIP package) until I found out that it doesn't support the required 7-bit data mode. The OD-type Smartmeter installed in my house sends data with the following parameters:
 
 * baud rate: 9600
 * data bits: 7
 * parity: even
 * stop bits: 1
 
-The IR signal from the energy meter is received with an Osram SFH309 photo transistor and converted to digital TTL level using a LM324 operation amplifier. The op amp circuit is working as a voltage comparator giving non-inverting Schmitt trigger output. The full schematic is shown in Fig. 1. [ref schematic].
+The IR signal from the energy meter is received with an Osram SFH309 phototransistor and converted to digital TTL level using a LM324 operation amplifier. The op amp circuit is working as a voltage comparator giving non-inverting Schmitt trigger output.
+
+![IR dongle schematic](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/schematic.png)
 
 The bill of materials is given in table 1. [ref bill of materials]. Most parts were purchased from Reichelt Electronik.
 
