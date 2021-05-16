@@ -50,15 +50,16 @@ The bill of materials, parts were purchased from [Reichelt Electronik](https://w
 
 ## PCB process
 
-The board layout was created from the schematic using EAGLE CAD [ref EAGLE cad] and the CAM output loaded in Gerbv for printing [ref to gerbv]. Gerbv allows to stack the layers so that the resulting printout could be used directly as the negative film:
+The board layout was created from the schematic using [EAGLE CAD](https://www.autodesk.com/products/eagle/free-download) and the CAM output loaded in [Gerbv](https://sourceforge.net/projects/gerbv/) for printing. Gerbv allows to stack the layers so that the resulting printout could be used directly as the negative film:
 
-1. profile layer: black
-2. drill and holes: white
-3. copper bottom layer: black
+![Gerbv layers](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/gerbv_layers.png)
 
-The layout was printed onto transparent paper and the photo positive PCB exposed to UV light for 45 seconds. The exposed PCB was developed using NaOH for 2:30 minutes and etched in NaPS for about 30 min. in a plastic tray. The materials used are given in Table 2. [ref utilities and materials].
+The layout was printed onto transparent paper and the photo positive PCB exposed to UV light for 45 seconds (ProMa UV Belichter 1). The exposed PCB was developed using NaOH solution for 2:30 minutes and etched in NaPS solution for about 30 min. in a plastic tray. The materials used are given in Table 2. [ref utilities and materials].
 
-After drilling the holes with a battery powered screwdriver the components were soldered onto the PCB. Unfortunately the FT232RL is not available as a through hole DIP package. A good tutorial for soldering the SMD chip I found on youtube. [https://youtu.be/-l5D2em4PBI]. The SMD pads were thoroughly cleaned with isopropyl alcohol and pre-tinned before soldering as shown in the video.
+After drilling the holes with a battery powered screwdriver the components were soldered onto the PCB. Unfortunately the FT232RL is not available as a through hole DIP package. A good tutorial for soldering the SMD chip I found on [youtube](https://youtu.be/-l5D2em4PBI). The SMD pads were thoroughly cleaned with isopropyl alcohol and pre-tinned before soldering as shown in the video.
 
-The final board looks pretty decent [figure]. The dimensions for the case holes and cutouts are given in the Smartmeter manual. [ref].
+The final board looks pretty decent [figure]. The dimensions for the case holes and cutouts are given in the Smartmeter [manual](https://github.com/ahpohl/smartmeter/blob/master/resources/ebz/ebz_manual.pdf). In order to enable the on-board LED, the programmable outputs of the FT232RL were changed with the [FT_PROG](https://ftdichip.com/utilities/) application:
+
+* CBUS0: RXLED#
+* CBUS1: TXLED#
  
