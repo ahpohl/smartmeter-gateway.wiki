@@ -39,8 +39,8 @@ The bill of materials, parts were purchased from [Reichelt Electronik](https://w
 | 3 | Resistor | 13K | 0207 | METALL 13,0K |
 | 1 | Resistor | 10K | 0207 | METALL 10,0K |
 | 1 | Resistor | 270R | 0207 | METALL 270 |
-| 1 | ABS case enclosure | 129 x 40 x 26 mm | | SP 2090 SW |
-| 1 | Photo PCB, single-sided | 160x100 mm | |	BEL 160X100-1 |
+| 1 | ABS case enclosure | | 129x40x26 mm | SP 2090 SW |
+| 1 | Photo PCB, single-sided | | 160x100 mm | BEL 160X100-1 |
 
 ## PCB process
 
