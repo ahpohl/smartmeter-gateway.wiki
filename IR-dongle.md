@@ -25,7 +25,7 @@ The bill of materials, parts were purchased from [Reichelt Electronik](https://w
 | 1 | Pin header | | RM2.54 | BKL 10120206 |
 | 1 | USB panel socket | | USB-B | USB BW |
 | 1 | Potentiometer | 10K | | PT 10-L 10K |
-| 1 | Phototransistor, NPN, 730...1120nm | | THT-3mm | SFH 309 FA |
+| 1 | Phototransistor | 730...1120nm | THT-3mm | SFH 309 FA |
 | 1 | LED green | | THT-5mm | KBT L-7113GD |
 | 1 | Transistor NPN | | TO-92 | BC 337-25 |
 | 1 | EMC ferrite filter | 90R	| | BEAD 4-90 |
@@ -39,8 +39,8 @@ The bill of materials, parts were purchased from [Reichelt Electronik](https://w
 | 3 | Resistor | 13K | 0207 | METALL 13,0K |
 | 1 | Resistor | 10K | 0207 | METALL 10,0K |
 | 1 | Resistor | 270R | 0207 | METALL 270 |
-| 1 | ABS case enclosure | | | SP 2090 SW |
-| 1 | Photo PCB, single-sided | | |	BEL 160X100-1 |
+| 1 | ABS case enclosure | 129 x 40 x 26 mm | | SP 2090 SW |
+| 1 | Photo PCB, single-sided | 160x100 mm | |	BEL 160X100-1 |
 
 ## PCB process
 
