@@ -21,14 +21,14 @@ The bill of materials, parts were purchased from [Reichelt Electronik](https://w
 | --- | --- | --- | --- | --- |
 | 1 | FT232RL USB to UART | | SSOP-28 | FT 232 RL |
 | 1 | LM324 Operational amplifier | | DIP-14 | LM 324 N |
-| 1 | IC socket | | DIP-14 | GS 14P |
-| 1 | Pin header | | RM2.54 | BKL 10120206 |
+| 1 | IC socket | 14 pin | DIP-14 | GS 14P |
+| 1 | Pin header | 40 pin | RM2.54 | BKL 10120206 |
 | 1 | USB panel socket | | USB-B | USB BW |
-| 1 | Potentiometer | 10K | | PT 10-L 10K |
+| 1 | Potentiometer | 10K | 10mm | PT 10-L 10K |
 | 1 | Phototransistor | 730...1120nm | THT-3mm | SFH 309 FA |
-| 1 | LED green | | THT-5mm | KBT L-7113GD |
-| 1 | Transistor NPN | | TO-92 | BC 337-25 |
-| 1 | EMC ferrite filter | 90R	| | BEAD 4-90 |
+| 1 | LED green | 20 mcd | THT-5mm | KBT L-7113GD |
+| 1 | Transistor NPN | 0.8A | TO-92 | BC 337-25 |
+| 1 | EMC ferrite filter | 90R | | BEAD 4-90 |
 | 1 | Film Capacitor | 10nF | RM5.0 | MMK 10N 250 |
 | 3 | Ceramic capacitor | 100nF | RM5.0 | KERKO 100N |
 | 1 | Ceramic capacitor | 10nF | RM2.5 | KERKO 10N |
