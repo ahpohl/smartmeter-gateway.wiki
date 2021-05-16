@@ -52,7 +52,7 @@ The negative layout was printed onto transparent paper and the positive photo PC
 
 After cutting, sanding and drilling the holes with a battery powered screwdriver the components were soldered onto the PCB. Unfortunately the FT232RL is not available as a through hole DIP package. A good tutorial for soldering the SMD chip I found on [youtube](https://youtu.be/-l5D2em4PBI). The SMD pads were thoroughly cleaned with isopropyl alcohol and pre-tinned before soldering as shown in the video.
 
-The final board looks pretty decent [figure]. The dimensions for the case holes and cutouts are given in the Smartmeter [manual](https://github.com/ahpohl/smartmeter/blob/master/resources/ebz/ebz_manual.pdf). In order to enable the on-board LED, the programmable outputs of the FT232RL were swapped with the [FT_PROG](https://ftdichip.com/utilities/) application:
+The final board looks pretty decent [figure]. The dimensions for the case holes and cutouts are given in the Smartmeter [manual](https://github.com/ahpohl/smartmeter/blob/master/resources/ebz/ebz_manual.pdf). In order to enable the on-board LED, the programmable outputs C0 and C1 were swapped with the [FT_PROG](https://ftdichip.com/utilities/) application:
 
 ![FT Prog programmer](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/FT_Prog.png)
  
