@@ -19,7 +19,7 @@ The bill of materials, parts were purchased from [Reichelt Electronik](https://w
 
 | Quantity | Type | Value | Package | Order No. |  
 | --- | --- | --- | --- | --- |
-| 1 | FT232RL interface bridge, USB to UART | | SSOP-28 | FT 232 RL |
+| 1 | FT232RL USB to UART | | SSOP-28 | FT 232 RL |
 | 1 | LM324 Operational amplifier | | DIP-14 | LM 324 N |
 | 1 | IC socket | | DIP-14 | GS 14P |
 | 1 | Pin header | | RM2.54 | BKL 10120206 |
