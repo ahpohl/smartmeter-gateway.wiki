@@ -54,11 +54,11 @@ After cutting, sanding and drilling the holes with a battery powered screwdriver
 
 ![board](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/board.png)
 
-## Deployment
-
 The dimensions for the case holes and cutouts are given in the Smartmeter [manual](https://github.com/ahpohl/smartmeter/blob/master/resources/ebz/ebz_manual.pdf). The finished board inside the case looks like this:
 
 ![inside case](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/inside_case.png)
+
+## Deployment
 
 In order to enable the on-board LED, the programmable outputs C0 and C1 were swapped with the [FT_PROG](https://ftdichip.com/utilities/) application:
 
