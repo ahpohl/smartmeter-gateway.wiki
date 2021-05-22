@@ -54,6 +54,10 @@ After cutting, sanding and drilling the holes with a battery powered screwdriver
 
 ## Deployment
 
+The finished board inside the case looks like this:
+
+![Board inside case](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/inside_case.png)
+
 In order to enable the on-board LED, the programmable outputs C0 and C1 were swapped with the [FT_PROG](https://ftdichip.com/utilities/) application:
 
 ![FT Prog programmer](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/FT_Prog.png)
