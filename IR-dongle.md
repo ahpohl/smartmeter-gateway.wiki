@@ -54,9 +54,7 @@ After cutting, sanding and drilling the holes with a battery powered screwdriver
 
 ![board](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/board.png)
 
-The dimensions for the case holes and cutouts are given in the Smartmeter [manual](https://github.com/ahpohl/smartmeter/blob/master/resources/ebz/ebz_manual.pdf). The finished board inside the case looks like this:
-
-![inside case](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/inside_case.png)
+The dimensions for the case holes and cutouts are given in the Smartmeter [manual](https://github.com/ahpohl/smartmeter/blob/master/resources/ebz/ebz_manual.pdf).
 
 ## Deployment
 
