@@ -4,7 +4,7 @@
 
 The schematic is based on the [FT232RL](https://ftdichip.com/products/ft232rl/) USB full speed to serial UART protocol converter chip from FTDI:
 
-![IR dongle schematic](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/schematic.png)
+![IR dongle schematic](https://github.com/ahpohl/smartmeter/blob/master/resources/ir-dongle/schematic.png)
 
 The IR signal from the energy meter is received with an Osram SFH309 phototransistor and converted to digital TTL level using a LM324 operation amplifier. The op amp circuit is working as a voltage comparator giving non-inverting Schmitt trigger output.
 
@@ -46,13 +46,13 @@ The bill of materials, parts were purchased from [Reichelt Electronik](https://w
 
 The board layout was created from the schematic using [EAGLE CAD](https://www.autodesk.com/products/eagle/free-download) and the CAM output loaded in [Gerbv](https://sourceforge.net/projects/gerbv/) for printing:
 
-![Gerbv layers](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/gerbv_layers.png)
+![Gerbv layers](https://github.com/ahpohl/smartmeter/blob/master/resources/ir-dongle/gerbv_layers.png)
 
 The negative layout was printed onto transparent paper and the positive photo PCB (Bungard) exposed to UV light for 45 seconds (ProMa UV Belichter 1). Instructions for processing the PCB can be found [here](https://www.bungard.de/images/downloads/anleitungen/pos_basis_anleitung_d.pdf). The exposed PCB was developed using NaOH solution for 2:30 minutes and etched in NaPS solution for about 30 min. in a plastic tray.
 
 After cutting, sanding and drilling the holes with a battery powered screwdriver the components were soldered onto the PCB. Unfortunately the FT232RL is not available as a through hole DIP package. A good tutorial for soldering the SMD chip I found on [youtube](https://youtu.be/-l5D2em4PBI). The SMD pads were thoroughly cleaned with isopropyl alcohol and pre-tinned before soldering as shown in the video.
 
-![board](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/board.png)
+![board](https://github.com/ahpohl/smartmeter/blob/master/resources/ir-dongle/board.png)
 
 The dimensions for the case holes and cutouts are given in the Smartmeter [manual](https://github.com/ahpohl/smartmeter/blob/master/resources/ebz/ebz_manual.pdf).
 
@@ -60,4 +60,4 @@ The dimensions for the case holes and cutouts are given in the Smartmeter [manua
 
 In order to enable the on-board LED, the programmable outputs C0 and C1 were swapped with the [FT_PROG](https://ftdichip.com/utilities/) application:
 
-![FT Prog programmer](https://github.com/ahpohl/smartmeter/blob/development/resources/ir-dongle/FT_Prog.png)
+![FT Prog programmer](https://github.com/ahpohl/smartmeter/blob/master/resources/ir-dongle/FT_Prog.png)
