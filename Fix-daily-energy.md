@@ -64,3 +64,7 @@ CREATE UNIQUE INDEX daily_idx ON daily_view (time);
 -- grant
 GRANT SELECT ON TABLE daily_view TO grafana;
 ```
+Now recreate monthly materialized view:
+```
+$ psql -U postgres < monthly_view.sql
+```
