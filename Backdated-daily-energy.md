@@ -7,7 +7,6 @@ Create an daily energy archive table where you can import older data or make cor
 \c smartmeter
 
 DROP TABLE IF EXISTS "archive";
-
 CREATE TABLE "archive" (
   bucket_1d TIMESTAMPTZ NOT NULL,
   sensor_id INTEGER NOT NULL,
@@ -17,11 +16,8 @@ CREATE TABLE "archive" (
   CONSTRAINT sensor_id FOREIGN KEY (sensor_id) REFERENCES sensors (id),
   CONSTRAINT plan_id FOREIGN KEY (plan_id) REFERENCES plan (id)
 );
-
 SELECT create_hypertable('archive', 'bucket_1d');
-
 \copy "archive" FROM 'archive.csv' DELIMITER ',' CSV HEADER
-
 GRANT SELECT ON "archive" TO grafana;
 ```
 
@@ -31,7 +27,6 @@ Create a materialized view from the archive data and the daily continuous aggreg
 
 -- create daily view with data from archive and cagg_daily
 DROP MATERIALIZED VIEW IF EXISTS daily_view CASCADE;
-
 CREATE MATERIALIZED VIEW daily_view
 AS
 SELECT
@@ -56,10 +51,8 @@ FROM cagg_daily JOIN plan ON cagg_daily.plan_id = plan.id
 WHERE bucket_1d > '2021-05-23 02:00:00+02'
 GROUP BY bucket_1d, energy_1d, total, price, rate
 ORDER BY time;
-
 -- index
 CREATE UNIQUE INDEX daily_idx ON daily_view (time);
-
 -- grant
 GRANT SELECT ON TABLE daily_view TO grafana;
 ```
