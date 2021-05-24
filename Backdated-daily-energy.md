@@ -25,7 +25,7 @@ SELECT create_hypertable('archive', 'bucket_1d');
 GRANT SELECT ON "archive" TO grafana;
 ```
 
-Create materialized view from archive and daily continuous aggregate:
+Create a materialized view from the archive data and the daily continuous aggregate:
 ```
 \c smartmeter
 
