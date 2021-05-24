@@ -43,8 +43,6 @@ SELECT
   price,
   rate
 FROM archive JOIN plan ON archive.plan_id = plan.id
--- cagg_daily filtered by end date of archive
-WHERE bucket_1d > '2021-05-23 02:00:00+02'
 GROUP BY bucket_1d, energy_1d, total, price, rate
 UNION
 SELECT
@@ -55,6 +53,8 @@ SELECT
   price,
   rate
 FROM cagg_daily JOIN plan ON cagg_daily.plan_id = plan.id
+-- cagg_daily filtered by end date of archive
+WHERE bucket_1d > '2021-05-23 02:00:00+02'
 GROUP BY bucket_1d, energy_1d, total, price, rate
 ORDER BY time;
 
