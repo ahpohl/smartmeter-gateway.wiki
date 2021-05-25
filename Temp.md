@@ -97,6 +97,14 @@ The following [Grafana][12] dashboard shows the current and past energy consumpt
 
 ![Fig: Grafana smartmeter dashboard screenshot](resources/grafana/grafana-dashboard.png)
 
+
+### Configuration and startup:
+```
+nano /etc/smartmeter.conf
+systemctl enable smartmeter.service
+systemctl start smartmeter.service
+```
+
 [1]: https://www.ebzgmbh.de/ "Elektronischer Basiszähler"
 [2]: https://github.com/ahpohl/pulsemeter "Pulse energy meter with Arduino and simple LED sensor"
 [3]: https://volkszaehler.org/ "volkszähler.org - Das Smartmeter für jeden"
