@@ -96,3 +96,17 @@ Data is stored in a [PostgreSQL][9] database with [TimescaleDB][10] and [pg_cron
 The following [Grafana][12] dashboard shows the current and past energy consumption, available as a [json](resources/grafana/grafana-dashboard.json) file:
 
 ![Fig: Grafana smartmeter dashboard screenshot](resources/grafana/grafana-dashboard.png)
+
+[1]: https://www.ebzgmbh.de/ "Elektronischer Basiszähler"
+[2]: https://github.com/ahpohl/pulsemeter "Pulse energy meter with Arduino and simple LED sensor"
+[3]: https://volkszaehler.org/ "volkszähler.org - Das Smartmeter für jeden"
+[4]: https://wiki.volkszaehler.org/software/controller/vzlogger "vzlogger - a tool to read and log measurements"
+[5]: https://www.promotic.eu/en/pmdoc/Subsystems/Comm/PmDrivers/IEC62056_OBIS.htm "Description of OBIS code for IEC 62056 standard protocol"
+[6]: https://wiki.volkszaehler.org/hardware/controllers/ir-schreib-lesekopf-ttl-ausgang "IR-Schreib-Lesekopf, TTL-Interface"
+[7]: https://mosquitto.org/ "Eclipse Mosquitto - An open source MQTT broker"
+[8]: https://nodered.org/ "Node-RED - Low-code programming for event-driven applications"
+[9]: https://www.postgresql.org/ "PostgreSQL: The world's most advanced open source database"
+[10]: https://www.timescale.com "Timescale: Time-series data simplified"
+[11]: https://github.com/citusdata/pg_cron "pg_cron: Run periodic jobs in PostgreSQL"
+[12]: https://grafana.com/ "Grafana: The open observability platform | Grafana Labs"
+[13]: https://aur.archlinux.org/packages/smartmeter "Smartmeter Arch Linux package"
