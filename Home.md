@@ -2,4 +2,6 @@
 
 On these pages you find the full documentation of the Smartmeter project.
 
-![Smartmeter with IR dongle](images/smartmeter.png)
+1. Installation and configuration
+2. Database setup
+3. Hardware
