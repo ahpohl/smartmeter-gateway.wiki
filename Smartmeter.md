@@ -28,17 +28,17 @@ $ picocom -b 9600 -d 7 -y e /dev/ttyUSB0
 ```
 ## Smartmeter daemon
 
-The Smartmeter daemon can be installed from source or I have made an Arch Linux package. There is a configuration file which needs to be edited after installation.
+The Smartmeter daemon can be installed from source or through the Arch Linux package manager (no .deb package yet). There is a configuration file which needs to be edited after installation.
 
 ### Installation
 
-Via Git:
+From source:
 ```
 git clone https://github.com/ahpohl/smartmeter.git
 make
 sudo make install
 ```
-Or via Arch Linux package:
+Arch Linux package:
 ```
 yaourt -S smartmeter
 ```
