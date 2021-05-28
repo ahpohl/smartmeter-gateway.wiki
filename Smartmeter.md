@@ -6,7 +6,7 @@ In Feb 2020 my analogue ferraris energy counter was replaced with a [smartmeter]
 
 ![Smartmeter](resources/ebz/eBZ_DD3_image_small.png)
 
-There are two versions of the meter, the OD-types and the SM-types. According to the [manual](resources/ebz/ebz_manual.pdf), the OD-type , which is installed at my site, uses the following communication parameters: 9600 Baud, 7 data bits, even parity and 1 stop bit. The datagram looks like this:
+There are two versions of the meter, the OD-types and the SM-types. According to the [manual](resources/ebz/ebz_manual.pdf), the OD-type which happens to be installed at my site, uses the following communication parameters: 9600 Baud, 7 data bits, even parity and 1 stop bit. The datagram looks like this:
 ```
 $ picocom -b 9600 -d 7 -y e /dev/ttyUSB0
 
