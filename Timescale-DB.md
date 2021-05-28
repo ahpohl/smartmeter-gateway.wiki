@@ -228,7 +228,6 @@ $ systemctl restart postgresql
 
 Once in a while the TimescaleDB maintainer release a new package and the Smartmeter database stops working. In order to fix this, the database needs to be upgraded to use the new version of the TimescaleDB library. Connect without loading any plugins and issue the alter extension command:
 ```
-$ sudo systemctl restart postgresql
 $ psql -X -U postgres -d smartmeter
 
 smartmeter=# ALTER EXTENSION timescaledb UPDATE;
