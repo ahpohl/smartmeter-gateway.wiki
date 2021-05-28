@@ -223,3 +223,16 @@ Tune the PostgreSQL performance to your available cpus and memory:
 $ timescaledb-tune -cpus 4 -memory 4GB -yes
 $ systemctl restart postgresql
 ```
+
+## TimescaleDB upgrade
+
+Once in a while the TimescaleDB maintainer release a new package and the Smartmeter database stops working. In order to fix this, the database needs to be upgraded to use the new version of the TimescaleDB library. Connect without loading any plugins and issue the alter extension command:
+```
+$ sudo systemctl restart postgresql
+$ psql -X -U postgres -d smartmeter
+
+smartmeter=# ALTER EXTENSION timescaledb UPDATE;
+INFO:  cmd executed: ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only=false) 
+INFO:  cmd executed: ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only=false) 
+ALTER EXTENSION
+```
