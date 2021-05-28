@@ -1,6 +1,4 @@
-# Smartmeter
-
-## Overview
+# Overview
 
 In Feb 2020 my analogue ferraris energy counter was replaced with a [smartmeter](https://www.ebzgmbh.de/), which has an IR sender diode at the top and sends consumption data every second.
 
@@ -26,11 +24,11 @@ $ picocom -b 9600 -d 7 -y e /dev/ttyUSB0
 0-0:96.8.0*255(00104443)           # sensor lifetime in secs, 0x
 !                                  # '!' end marker
 ```
-## Smartmeter daemon
+# Smartmeter daemon
 
 The Smartmeter daemon can be installed from source or through the Arch Linux package manager (no .deb package yet). 
 
-### Installation
+## Installation
 
 From source:
 ```
@@ -42,7 +40,7 @@ Arch Linux package:
 ```
 yaourt -S smartmeter
 ```
-### Configuration:
+## Configuration:
 
 There is a configuration file which needs to be edited after installation.
 ```
@@ -78,7 +76,9 @@ plan_price_kwh 0.2426
 ```
 The Smartmeter daemon optionally supports MQTT password authentication and TLS connection encryption (but no client certificates yet). I recommend enabling at least password authentication. TLS is probably not needed if the Smartmeter and the MQTT broker are located on the same internal network and not sending over the internet. The electricity tariff usually consists of two components, a price per kWh and a monthly (yearly) charge. Setting the price plan here enables automatic bill calculations later on.
 
-### Startup:
+## Startup:
+
+The smartmeter daemon is started by a systemd service file, which need to be enabled first:
 ```
 systemctl enable smartmeter.service
 systemctl start smartmeter.service
