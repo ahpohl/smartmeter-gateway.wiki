@@ -1,6 +1,6 @@
 # Welcome to the Smartmeter wiki!
 
-On the following pages you find detailed installation and configuration instructions for the individual software and hardware components of the Smartmeter software stack:
+On the following pages you find detailed installation and configuration instructions for the individual software and hardware components of the Smartmeter:
 1. [Smartmeter setup](smartmeter.md)
 2. [Mosquitto MQTT broker](mosquitto.md)
 3. [Node Red flow](node-red.md)
