@@ -80,6 +80,6 @@ The Smartmeter daemon optionally supports MQTT password authentication and TLS c
 
 The smartmeter daemon is started by a systemd service file, which need to be enabled first:
 ```
-systemctl enable smartmeter.service
-systemctl start smartmeter.service
+$ systemctl enable smartmeter.service
+$ systemctl start smartmeter.service
 ```
