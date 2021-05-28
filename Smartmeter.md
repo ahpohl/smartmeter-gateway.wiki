@@ -28,7 +28,7 @@ $ picocom -b 9600 -d 7 -y e /dev/ttyUSB0
 ```
 ## Smartmeter daemon
 
-The Smartmeter daemon can be installed from source or through the Arch Linux package manager (no .deb package yet). There is a configuration file which needs to be edited after installation.
+The Smartmeter daemon can be installed from source or through the Arch Linux package manager (no .deb package yet). 
 
 ### Installation
 
@@ -43,8 +43,10 @@ Arch Linux package:
 yaourt -S smartmeter
 ```
 ### Configuration:
+
+There is a configuration file which needs to be edited after installation.
 ```
-nano /etc/smartmeter.conf
+$ nano /etc/smartmeter.conf
 
 # Serial device of IR dongle
 serial_device /dev/ttyUSB0
