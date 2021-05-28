@@ -7,4 +7,4 @@ On the following pages you find detailed installation and configuration instruct
 4. [Time series database setup](https://github.com/ahpohl/smartmeter/wiki/Timescale-DB)
 5. [Grafana dashboard](https://github.com/ahpohl/smartmeter/wiki/Grafana)
 6. [Arduino based IR reader](https://github.com/ahpohl/smartmeter/wiki/Arduino-IR)
-7. [IR dongle PCB](./wiki/IR-Dongle)
+7. [IR dongle PCB](https://github.com/ahpohl/smartmeter/wiki/IR-Dongle)
