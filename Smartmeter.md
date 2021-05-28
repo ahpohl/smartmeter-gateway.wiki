@@ -42,7 +42,7 @@ yaourt -S smartmeter
 ```
 ## Configuration:
 
-There is a configuration file which needs to be edited after installation.
+There is a configuration file which needs to be edited after installation. The Smartmeter daemon needs at least the serial device of the IR dongle, the MQTT hostname, port and topic to publish to. Optionally it supports MQTT password authentication and TLS connection encryption (but no client certificates yet). I recommend enabling at least password authentication. TLS is probably not needed if the Smartmeter and the MQTT broker are located on the same internal network and not sending over the internet. The electricity tariff usually consists of two components, a price per kWh and a monthly (yearly) charge. Setting the price plan here enables automatic bill calculations later on.
 ```
 $ nano /etc/smartmeter.conf
 
@@ -74,7 +74,6 @@ mqtt_password mqtt
 plan_basic_rate 14.66
 plan_price_kwh 0.2426
 ```
-The Smartmeter daemon optionally supports MQTT password authentication and TLS connection encryption (but no client certificates yet). I recommend enabling at least password authentication. TLS is probably not needed if the Smartmeter and the MQTT broker are located on the same internal network and not sending over the internet. The electricity tariff usually consists of two components, a price per kWh and a monthly (yearly) charge. Setting the price plan here enables automatic bill calculations later on.
 
 ## Startup:
 
