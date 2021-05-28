@@ -2,7 +2,7 @@
 
 ## Overview
 
-In Feb 2020 my analogue ferraris energy counter was replaced with a [smartmeter](https://www.ebzgmbh.de/), which has an IR sender and sends consumption data every second.
+In Feb 2020 my analogue ferraris energy counter was replaced with a [smartmeter](https://www.ebzgmbh.de/), which has an IR sender diode at the top and sends consumption data every second.
 
 ![Smartmeter](resources/ebz/eBZ_DD3_image_small.png)
 
