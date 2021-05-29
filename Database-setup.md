@@ -35,7 +35,7 @@ $ pacman -U pg_cron-1.3.1-1-aarch64.pkg.tar.xz
 
 Initialize the postgres database (as root):
 ```
-$ su - postgres -c "initdb --locale en_US.UTF-8 -D '/var/lib/postgres/data'
+$ su - postgres -c "initdb --locale en_US.UTF-8 -D '/var/lib/postgres/data'"
 ```
 
 Edit the main PostgreSQL config file to enable the TimescaleDB and pg_cron extensions:
