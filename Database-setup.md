@@ -61,9 +61,8 @@ $ sh database_setup.sh
 ```
 Enable real-time updates after verifying that the continuous aggregates work as expected:
 ```
-$ psql -U postgres -d smartmeter
-ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
-ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
+smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
+smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
 ```
 
 ## Database verification
