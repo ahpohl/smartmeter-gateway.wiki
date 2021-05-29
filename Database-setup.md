@@ -3,13 +3,16 @@
 The database setup uses [PostgreSQL](https://www.postgresql.org/) with [TimescaleDB](https://www.timescale.com/) and [pg_cron](https://github.com/citusdata/pg_cron) extensions. TimescaleDB was chosen as the time series backend because of the excellent [documentation](https://docs.timescale.com/timescaledb/latest/), its low memory requirements and SQL query language support.
 
 In summary the following tables are created and automatically updated in the background:
-* A `live` table is created and filled every second with raw data from the Smartmeter. A retention policy is setup to delete `live` data which is older than 7 days to keep space requirements small.
-* Two continuous aggregates `cagg_hourly` and `cagg_daily` are created which consolidate the one second interval erergy consumption data into hourly and daily time periods.
-* 
+* A `live` table is created and filled every second with raw data from the Smartmeter. A retention policy is setup to delete live data which is older than 7 days to keep space requirements small.
+* Two continuous aggregates `cagg_hourly` and `cagg_daily` are created which consolidate the one second interval energy consumption data into hourly and daily time periods.
+* An `archive` table allows to insert older data and to make corrections to the daily data, i.e. when the Smartmeter was not running 24/7.
+* A materialized view overlays the `archive` data with the `cagg_daily` table to generate a complete dataset. The daily energy bill is calculated for the whole dataset from the daily energy consumption. 
+* A `monthly_view` table is created from the `daily_view` table.
+* pg_cron jobs are created to keep the `daily_view` and `monthly_view` tables up-to-date and updates are scheduled every 15 minutes.
 
 # Installation
 
-These instructions are for Arch Linux, but the database setup is in principle applicable to all PostgreSQL versions on any operating system (although not tried).
+These instructions are for Arch Linux, but the database setup is in principle applicable to all PostgreSQL versions on any operating system (although not tried). 
 
 ```
 $ yaourt -S postgresql timescaledb
