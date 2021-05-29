@@ -59,10 +59,10 @@ Create the Smartmeter database:
 $ psql -U postgres
 CREATE DATABASE smartmeter;
 ```
-Create users:
+Create users nodejs and grafana with default passwords:
 ```
-CREATE USER nodejs;
-CREATE USER grafana;
+CREATE USER nodejs WITH PASSWORD 'nodejs';
+CREATE USER grafana WITH PASSWORD 'grafana';
 ```
 
 ## Create tables and queries
