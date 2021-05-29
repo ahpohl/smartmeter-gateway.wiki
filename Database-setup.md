@@ -12,11 +12,11 @@ The database setup uses [PostgreSQL](https://www.postgresql.org/) with [Timescal
 
 These instructions are for Arch Linux, but the database setup is in principle applicable to any operating system supporting PostgreSQL and TimescaleDB (although not tried). 
 
-## PostgreSQL and TimescaleDB packages
+PostgreSQL and TimescaleDB packages:
 ```
 $ yaourt -S postgresql timescaledb
 ```
-## pg_cron package
+pg_cron package:
 ```
 $ git clone https://aur.archlinux.org/pg_cron.git
 ```
