@@ -51,13 +51,11 @@ Enable and start the systemd service:
 $ systemctl enable postgresql
 $ systemctl start postgresql
 ```
-
-## Create database and users
-
-Create the Smartmeter database:
+Create the Smartmeter and pg_cron databases:
 ```
 $ psql -U postgres
 CREATE DATABASE smartmeter;
+CREATE DATABASE pg_cron;
 ```
 Create users nodejs and grafana with default passwords:
 ```
