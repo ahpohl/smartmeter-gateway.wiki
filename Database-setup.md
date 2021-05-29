@@ -37,7 +37,6 @@ Initialize the postgres database (as root):
 ```
 $ su - postgres -c "initdb --locale en_US.UTF-8 -D '/var/lib/postgres/data'"
 ```
-
 Edit the main PostgreSQL config file to enable the TimescaleDB and pg_cron extensions:
 ```
 $ nano /var/lib/postgres/data/postgresql.conf`:
@@ -45,7 +44,6 @@ $ nano /var/lib/postgres/data/postgresql.conf`:
 shared_preload_libraries = 'timescaledb,pg_cron'        # (change requires restart)
 cron.database_name = 'pg_cron'
 ```
-
 Enable and start the systemd service:
 ```
 $ systemctl enable postgresql
@@ -62,17 +60,17 @@ Create users nodejs and grafana with default passwords:
 CREATE USER nodejs WITH PASSWORD 'nodejs';
 CREATE USER grafana WITH PASSWORD 'grafana';
 ```
-
-## Create tables and queries
-
-
-
-Load the tables from the file [smartmeter.sql](https://github.com/ahpohl/smartmeter/blob/master/resources/postgres/smartmeter.sql):
+Create tables, continuous aggregates and materiaized_views:
 ```
-$ psql -U postgres < smartmeter.sql
+$ sh database_setup.sh
+```
+Real-time aggregates allow querying cached data from the aggregate tables simultaneously with the latest, not yet aggregated live data. These can be enabled with:
+```
+smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
+smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
 ```
 
-The SQL script enables the timescaledb extension on the smartmeter database, creates tables `live`, `plan` and `sensors`, converts `live` to a hypertable and prepopulates `sensor` and `plan` details. These should be adapted to your own needs. It also creates new users `grafana` with password `grafana` and `nodejs` with password `nodejs` and grants access to the newly created tables. A retention policy for the `live` data is set to 7 days in order to keep the space requirements small.
+## Database verification
 
 Verify that the timescaledb extension has been enabled and the tables are successfully created:
 
@@ -94,15 +92,6 @@ smartmeter=# \dt
  public | sensors | table | postgres
 (3 rows)
 ```
-
-## Aggregates
-
-TimescaleDB allows to aggregate data into smaller time chunks using continuous aggregate queries. Create hourly and daily aggregate queries using the SQL script [aggregates.sql](https://github.com/ahpohl/smartmeter/blob/master/resources/postgres/aggregates.sql):
-
-```
-$ psql -U postgres < aggregates.sql
-```
-
 Verify that the continuous aggregates have been successfully created:
 
 ```
@@ -162,47 +151,8 @@ FROM timescaledb_information.continuous_aggregates ca
 
 Daily aggregates are created every hour in chunks of 3 days up to the past hour. Hourly aggregates are created every hour in 1 day chunks up to the last minute. Hourly data is automatically deleted after 7 days.
 
-Real-time aggregates allow querying cached data from the aggregate tables simultaneously with the latest, not yet aggregated live data to present up-to-date data to the user. Enable real-time aggregates with:
 
-```
-smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
-smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
-```
-
-## Materialized views
-
-Due to limitations of aggreagate queries, it is not allowed to calculate the bill on the fly and join external tables. Therefore the daily aggregate is not queried directly, but a standard materialized view is created instead. Create daily and monthly views using the SQL script [views.sql](https://github.com/ahpohl/smartmeter/blob/master/resources/postgres/views.sql):
-
-```
-$ psql -U postgres < views.sql
-```
-
-
-Enable pg_cron in the PostgreSQL config file:
-
-```
-shared_preload_libraries = 'timescaledb,pg_cron'        # (change requires restart)
-cron.database_name = 'pg_cron'
-```
-Restart PostgreSQL:
-
-```
-$ systemctl restart postgresql
-```
-
-Create a new database `pg_cron` which stores the job schedule:
-
-```
-postgres=# CREATE database pg_cron;
-```
-
-Create jobs for updating the materialized views and to regularly purge the cron log using the SQL script [pg_cron.sql](https://github.com/ahpohl/smartmeter/blob/master/resources/postgres/pg_cron.sql):
-
-```
-$ psql -U postgres < pg_cron.sql
-```
-
-Verify the jobs have been created successfully:
+Verify the pg_cron jobs have been created successfully:
 
 ```
 pg_cron=# select * from cron.job;
@@ -217,10 +167,6 @@ pg_cron=# select * from cron.job;
        |                    |   MATERIALIZED VIEW CONCURRENTLY monthly_view  |           |          |            |          |        | 
 (3 rows)
 ```
-
-The materialized views get updated every 15 minutes and the log is purged after 3 days.
-
-
 ## Optional: tune TimescaleDB
 
 Install timescaledb-tune:
