@@ -29,7 +29,7 @@ $ mosquitto_passwd -c -b pwfile mqtt mqtt
 
 ## Optional TLS security
 
-For TLS connection encryption additionally the following keys need to be enabled:
+There are many tutorials on the internet about how to setup your own CA to create TLS certificates for secure connections. I personally use LetsEncrypt certificates for my site, but you can use any certificates you wish. To enable TLS connection encryption in Mosquitto,  additionally the following keys need to be enabled:
 ```
 listener 8883
 certfile /etc/mosquitto/ssl/cert.pem
@@ -37,13 +37,14 @@ keyfile /etc/mosquitto/ssl/privkey.pem
 dhparamfile /etc/mosquitto/ssl/dhparam.pem
 cafile /etc/ssl/certs/ca-certificates.crt
 ```
-The Diffie-Hellman (DH) key-exchange parameters need to be created:
+Create the Diffie-Hellman (DH) key-exchange parameters:
 ```
 $ openssl dhparam -out /etc/mosquitto/ssl/dhparam.pem 2048
 ```
 
 # Automated startup
 
+Mosquitto provides a systemd unit file:
 ```
 $ systemctl enable mosquitto
 $ systemctl start mosquitto
