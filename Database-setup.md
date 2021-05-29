@@ -59,6 +59,11 @@ Create databases, tables, continuous aggregates and views:
 ```
 $ sh database_setup.sh
 ```
+Create pg_cron database and jobs:
+```
+$ psql -U postgres -c "CREATE DATABASE pg_cron;"
+$ psql -U postgres < pg_cron.sql
+```
 
 ## Database verification
 
