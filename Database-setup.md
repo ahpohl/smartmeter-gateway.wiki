@@ -1,5 +1,10 @@
 # PostgreSQL, TimescaleDB and pg_cron setup
 
+## Overview
+
+* The Node Red inserts the raw data from the Smartmeter every second into a `live` table. A retention policy is in place to delete `live` data which is older than 7 days.
+* Two continuous aggregates are created and consolidate the energy consumption in the background into hourly and daily time periods.
+
 ## Software installation
 
 The instructions are for Arch Linux, but the database setup is applicable to all PostgreSQL versions on any operating system.
