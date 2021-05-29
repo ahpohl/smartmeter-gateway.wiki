@@ -10,7 +10,7 @@ The database setup uses [PostgreSQL](https://www.postgresql.org/) with [Timescal
 
 # Installation
 
-These instructions are for Arch Linux, but the database setup is in principle applicable to all PostgreSQL versions on any operating system (although not tried). 
+These instructions are for Arch Linux, but the database setup is in principle applicable to any operating system supporting PostgreSQL and TimescaleDB (although not tried). 
 
 ```
 $ yaourt -S postgresql timescaledb
