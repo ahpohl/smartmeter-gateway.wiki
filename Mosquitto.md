@@ -29,7 +29,7 @@ $ mosquitto_passwd -c -b pwfile mqtt mqtt
 
 ## Optional TLS security
 
-There are many tutorials on the internet about how to setup your own CA to create TLS certificates for secure connections. I personally use LetsEncrypt certificates for my site, but you can use any certificates you wish. To enable TLS connection encryption in Mosquitto,  additionally the following keys need to be enabled:
+There are many tutorials on the internet about how to setup your own CA to create TLS certificates for secure connections. I personally use [Let's Encrypt](https://letsencrypt.org/) certificates for my site, but you can use any certificates you wish. To enable TLS encryption in Mosquitto,  additionally to the options above the following keys need to be enabled:
 ```
 listener 8883
 certfile /etc/mosquitto/ssl/cert.pem
