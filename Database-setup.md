@@ -49,22 +49,17 @@ Enable and start the systemd service:
 $ systemctl enable postgresql
 $ systemctl start postgresql
 ```
-Create the Smartmeter and pg_cron databases:
-```
-$ psql -U postgres
-CREATE DATABASE smartmeter;
-CREATE DATABASE pg_cron;
-```
 Create users nodejs and grafana with default passwords:
 ```
+$ psql -U postgres
 CREATE USER nodejs WITH PASSWORD 'nodejs';
 CREATE USER grafana WITH PASSWORD 'grafana';
 ```
-Create tables, continuous aggregates and materiaized_views:
+Create databases, tables, continuous aggregates and views:
 ```
 $ sh database_setup.sh
 ```
-Real-time aggregates allow querying cached data from the aggregate tables simultaneously with the latest, not yet aggregated live data. These can be enabled with:
+Enable real-time updates after verifying that the continuous aggregates work as expected:
 ```
 smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
 smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
