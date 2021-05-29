@@ -1,13 +1,15 @@
-# PostgreSQL, TimescaleDB and pg_cron setup
+# Overview
 
-## Overview
+The database setup uses [PostgreSQL](https://www.postgresql.org/) with [TimescaleDB](https://www.timescale.com/) and [pg_cron](https://github.com/citusdata/pg_cron) extensions. TimescaleDB was chosen as the time series backend because of the excellent [documentation](https://docs.timescale.com/timescaledb/latest/), its low memory requirements and SQL query language support.
 
-* The Node Red inserts the raw data from the Smartmeter every second into a `live` table. A retention policy is in place to delete `live` data which is older than 7 days.
-* Two continuous aggregates are created and consolidate the energy consumption in the background into hourly and daily time periods.
+In summary the following tables are created and automatically updated in the background:
+* A `live` table is created and filled every second with raw data from the Smartmeter. A retention policy is setup to delete `live` data which is older than 7 days to keep space requirements small.
+* Two continuous aggregates `cagg_hourly` and `cagg_daily` are created which consolidate the one second interval erergy consumption data into hourly and daily time periods.
+* 
 
-## Software installation
+# Installation
 
-The instructions are for Arch Linux, but the database setup is applicable to all PostgreSQL versions on any operating system.
+These instructions are for Arch Linux, but the database setup is in principle applicable to all PostgreSQL versions on any operating system (although not tried).
 
 ```
 $ yaourt -S postgresql timescaledb
