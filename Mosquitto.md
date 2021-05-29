@@ -1,6 +1,6 @@
 # Overview
 
-I have chosen the [Eclipse Mosquitto](https://mosquitto.org/) MQTT broker because of the good [API documentation](https://mosquitto.org/api/files/mosquitto-h.html) and its simplicity to use (C API). I suspect any other MQTT implementation, i.e. [PAHO](https://www.eclipse.org/paho/), would work equally well although I haven't tried any other apart from Mosquitto. 
+I have chosen the [Eclipse Mosquitto](https://mosquitto.org/) MQTT broker because of the good [API documentation](https://mosquitto.org/api/files/mosquitto-h.html) and its simplicity to use (C API). I suspect any other MQTT implementation, i.e. [Eclipse PAHO](https://www.eclipse.org/paho/), would work equally well although I haven't tried any other apart from Mosquitto. 
 
 # Installation
 
