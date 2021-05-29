@@ -46,7 +46,7 @@ shared_preload_libraries = 'timescaledb,pg_cron'        # (change requires resta
 cron.database_name = 'pg_cron'
 ```
 
-Enable the systemd service:
+Enable and start the systemd service:
 ```
 $ systemctl enable postgresql
 $ systemctl start postgresql
