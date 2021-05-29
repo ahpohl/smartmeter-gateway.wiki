@@ -77,7 +77,7 @@ plan_price_kwh 0.2426
 
 ## Startup:
 
-The smartmeter daemon is started by a systemd service file, which need to be enabled first:
+If the daemon is installed from source, I recommend running the daemon under a dedicated user `smartmeter` and enable some of the systemd `Protect*` sandboxing features. The Arch Linux package creates the user for you and contains a systemd service unit:
 ```
 $ systemctl enable smartmeter.service
 $ systemctl start smartmeter.service
