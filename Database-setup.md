@@ -12,18 +12,38 @@ The database setup uses [PostgreSQL](https://www.postgresql.org/) with [Timescal
 
 These instructions are for Arch Linux, but the database setup is in principle applicable to any operating system supporting PostgreSQL and TimescaleDB (although not tried). 
 
+## PostgreSQL and TimescaleDB packages
 ```
 $ yaourt -S postgresql timescaledb
 ```
+## pg_cron package
+```
+$ git clone https://aur.archlinux.org/pg_cron.git
+```
+Edit the PKGBUILD to bump the version from 1.2.0 to 1.3.1 (until the maintainer uploads an updated PKGBUILD):
+```
+pkgver=1.3.1
+sha512sums=('e9758e1c3dfa12be05a9a24060d46a90299a821e0067690f07ea3356faade5fb3c157259aa553bbdb0fdb5582baedc8e51fb119ea0e78a5c88fb8bd3e6d047a6')
+```
+Build and install the package:
+```
+$ makepkg -s
+$ pacman -U pg_cron-1.3.1-1-aarch64.pkg.tar.xz
+```
 
-Initialize the database (as root):
+## Database setup
+
+Initialize the postgres database (as root):
 ```
 $ su - postgres -c "initdb --locale en_US.UTF-8 -D '/var/lib/postgres/data'
 ```
 
-Edit the main PostgreSQL config file `/var/lib/postgres/data/postgresql.conf`:
+Edit the main PostgreSQL config file to enable the TimescaleDB and pg_cron extensions:
 ```
-shared_preload_libraries = 'timescaledb' 
+$ nano /var/lib/postgres/data/postgresql.conf`:
+
+shared_preload_libraries = 'timescaledb,pg_cron'        # (change requires restart)
+cron.database_name = 'pg_cron'
 ```
 
 Enable the systemd service:
@@ -32,14 +52,22 @@ $ systemctl enable postgresql
 $ systemctl start postgresql
 ```
 
-## Database setup
+## Create database and users
 
 Create the Smartmeter database:
-
 ```
 $ psql -U postgres
 CREATE DATABASE smartmeter;
 ```
+Create users:
+```
+CREATE USER nodejs;
+CREATE USER grafana;
+```
+
+## Create tables and queries
+
+
 
 Load the tables from the file [smartmeter.sql](https://github.com/ahpohl/smartmeter/blob/master/resources/postgres/smartmeter.sql):
 ```
@@ -151,28 +179,6 @@ Due to limitations of aggreagate queries, it is not allowed to calculate the bil
 $ psql -U postgres < views.sql
 ```
 
-## pg_cron
-
-Materialized views do not get updated automatically like continuous aggregates do. Therefore we need an external mechanism to keep the views up to date. For this we install the pg_cron extension:
-
-```
-$ git clone https://aur.archlinux.org/pg_cron
-```
-
-Edit the PKGBUILD to bump the version and add the missing distcc build dependency:
-
-```
-pkgver=1.3.1
-makedepends=('postgresql' 'clang' 'llvm' 'distcc')
-sha512sums=('e9758e1c3dfa12be05a9a24060d46a90299a821e0067690f07ea3356faade5fb3c157259aa553bbdb0fdb5582baedc8e51fb119ea0e78a5c88fb8bd3e6d047a6')
-```
-
-Build and install the package:
-
-```
-$ makepkg -s
-$ pacman -U pg_cron-1.3.1-1-aarch64.pkg.tar.xz
-```
 
 Enable pg_cron in the PostgreSQL config file:
 
