@@ -59,11 +59,6 @@ Create databases, tables, continuous aggregates and views:
 ```
 $ sh database_setup.sh
 ```
-Enable real-time updates after verifying that the continuous aggregates work as expected:
-```
-smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
-smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
-```
 
 ## Database verification
 
@@ -162,6 +157,13 @@ pg_cron=# select * from cron.job;
        |                    |   MATERIALIZED VIEW CONCURRENTLY monthly_view  |           |          |            |          |        | 
 (3 rows)
 ```
+
+Enable real-time updates after verifying that the continuous aggregates work as expected:
+```
+smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
+smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
+```
+
 ## Optional: tune TimescaleDB
 
 Install timescaledb-tune:
