@@ -24,11 +24,9 @@ $ picocom -b 9600 -d 7 -y e /dev/ttyUSB0
 0-0:96.8.0*255(00104443)           # sensor lifetime in secs, 0x
 !                                  # '!' end marker
 ```
-# Smartmeter daemon
+# Installation
 
 The Smartmeter daemon can be installed from source or through the Arch Linux package manager (no .deb package yet). 
-
-## Installation
 
 From source:
 ```
@@ -40,7 +38,8 @@ Arch Linux package:
 ```
 yaourt -S smartmeter
 ```
-## Configuration:
+
+# Configuration
 
 The Smartmeter daemon is configured with a configuration file `/etc/smartmeter.conf`. At least the serial device of the IR dongle, the MQTT hostname, port and topic to publish to needs to be set. Optionally the daemon supports MQTT password authentication and TLS connection encryption (but no client certificates yet). I recommend enabling at least password authentication. TLS is probably not needed if the Smartmeter and the MQTT broker are located on the same internal network and not sending over the internet. The electricity tariff usually consists of two components, a price per kWh and a monthly (yearly) charge. Setting the price plan here enables automatic bill calculations later on.
 ```
@@ -75,7 +74,7 @@ plan_basic_rate 14.66
 plan_price_kwh 0.2426
 ```
 
-## Startup:
+# Startup:
 
 If the daemon is installed from source, I recommend running the daemon under a dedicated user `smartmeter` and enable some of the systemd `Protect*` sandboxing features. The Arch Linux package creates the user for you and contains a systemd service unit:
 ```
