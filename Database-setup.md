@@ -64,11 +64,15 @@ Create pg_cron database and jobs:
 $ psql -U postgres -c "CREATE DATABASE pg_cron;"
 $ psql -U postgres < pg_cron.sql
 ```
+Enable overlay with live data (real-time updates):
+```
+smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
+smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
+```
 
 ## Database verification
 
-Verify that the timescaledb extension has been enabled and the tables are successfully created:
-
+Verify that the timescaledb extension has been enabled:
 ```
 smartmeter=# \dx
                                       List of installed extensions
@@ -77,78 +81,25 @@ smartmeter=# \dx
  plpgsql     | 1.0     | pg_catalog | PL/pgSQL procedural language
  timescaledb | 2.1.1   | public     | Enables scalable inserts and complex queries for time-series data
 (2 rows)
-
-smartmeter=# \dt
-          List of relations
- Schema |  Name   | Type  |  Owner   
---------+---------+-------+----------
- public | live    | table | postgres
- public | plan    | table | postgres
- public | sensors | table | postgres
-(3 rows)
 ```
-Verify that the continuous aggregates have been successfully created:
-
+Verify that all tables and views have been created:
+smartmeter=# \d
+                    List of relations
+ Schema |       Name        |       Type        |  Owner   
+--------+-------------------+-------------------+----------
+ public | archive           | table             | postgres
+ public | cagg_daily        | view              | postgres
+ public | cagg_hourly       | view              | postgres
+ public | daily_view        | materialized view | postgres
+ public | live              | table             | postgres
+ public | live_lifetime_seq | sequence          | postgres
+ public | monthly_view      | materialized view | postgres
+ public | plan              | table             | postgres
+ public | plan_id_seq       | sequence          | postgres
+ public | sensors           | table             | postgres
+ public | sensors_id_seq    | sequence          | postgres
 ```
-smartmeter=# \d cagg_hourly
-                       View "public.cagg_hourly"
-  Column   |           Type           | Collation | Nullable | Default 
------------+--------------------------+-----------+----------+---------
- bucket_1h | timestamp with time zone |           |          | 
- energy_1h | double precision         |           |          | 
- total     | double precision         |           |          | 
-
-smartmeter=# \d cagg_daily
-                       View "public.cagg_daily"
-  Column   |           Type           | Collation | Nullable | Default 
------------+--------------------------+-----------+----------+---------
- bucket_1d | timestamp with time zone |           |          | 
- sensor_id | integer                  |           |          | 
- plan_id   | integer                  |           |          | 
- energy_1d | double precision         |           |          | 
- total     | double precision         |           |          | 
-```
-
-Verify the schedule intervals:
-
-```
-smartmeter=# SELECT view_name, schedule_interval, 
-  config ->> 'start_offset' as start_offset,
-  config ->> 'end_offset' as end_offset,
-  next_start,
-  materialization_hypertable_name
-FROM timescaledb_information.continuous_aggregates ca
-  INNER JOIN timescaledb_information.jobs j 
-    ON ca.materialization_hypertable_name = j.hypertable_name
-  WHERE view_name = 'cagg_daily';
-
- view_name  | schedule_interval | start_offset | end_offset |          next_start           | materialization_hypertable_name 
-------------+-------------------+--------------+------------+-------------------------------+---------------------------------
- cagg_daily | 01:00:00          | 3 days       | 01:00:00   | 2021-03-31 23:02:19.615278+02 | _materialized_hypertable_3
-(1 row)
-
-smartmeter=# SELECT view_name, schedule_interval, 
-  config ->> 'start_offset' as start_offset,
-  config ->> 'end_offset' as end_offset,
-  next_start,
-  materialization_hypertable_name
-FROM timescaledb_information.continuous_aggregates ca
-  INNER JOIN timescaledb_information.jobs j 
-    ON ca.materialization_hypertable_name = j.hypertable_name
-  WHERE view_name = 'cagg_hourly';
-
-  view_name  | schedule_interval | start_offset | end_offset |          next_start           | materialization_hypertable_name 
--------------+-------------------+--------------+------------+-------------------------------+---------------------------------
- cagg_hourly | 1 day             |              |            | 2021-04-01 22:02:19.59859+02  | _materialized_hypertable_2
- cagg_hourly | 01:00:00          | 1 day        | 00:01:00   | 2021-03-31 23:02:19.611876+02 | _materialized_hypertable_2
-(2 rows)
-```
-
-Daily aggregates are created every hour in chunks of 3 days up to the past hour. Hourly aggregates are created every hour in 1 day chunks up to the last minute. Hourly data is automatically deleted after 7 days.
-
-
 Verify the pg_cron jobs have been created successfully:
-
 ```
 pg_cron=# select * from cron.job;
  jobid |      schedule      |                    command                     | nodename  | nodeport |  database  | username | active |   jobname    
@@ -163,10 +114,13 @@ pg_cron=# select * from cron.job;
 (3 rows)
 ```
 
-Enable real-time updates after verifying that the continuous aggregates work as expected:
+Get detailed information of views, aggregates and cron jobs:
 ```
-smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
-smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
+smartmeter=# 
+smartmeter=# SELECT * FROM timescaledb_information.continuous_aggregates;
+smartmeter=# SELECT * FROM timescaledb_information.jobs WHERE application_name LIKE 'Refresh Continuous%';
+pg_cron=# select * from cron.job;
+
 ```
 
 ## Optional: tune TimescaleDB
