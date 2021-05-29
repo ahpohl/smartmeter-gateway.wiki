@@ -22,7 +22,7 @@ $ nano /etc/mosquitto/mosquitto.conf
 listener 1883
 password_file /etc/mosquitto/pwfile
 ```
-The password file with default username `mqtt` and password `mqtt` needs to be created:
+Create the password file with default username `mqtt` and password `mqtt`:
 ```
 $ mosquitto_passwd -c -b pwfile mqtt mqtt
 ```
