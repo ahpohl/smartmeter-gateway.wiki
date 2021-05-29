@@ -31,7 +31,7 @@ $ makepkg -s
 $ pacman -U pg_cron-1.3.1-1-aarch64.pkg.tar.xz
 ```
 
-## Database setup
+# Database setup
 
 Initialize the postgres database (as root):
 ```
