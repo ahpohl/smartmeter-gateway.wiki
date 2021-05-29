@@ -8,7 +8,7 @@ In summary the following tables are created and automatically updated in the bac
 * An archive table allows to insert older data and to make corrections to the daily data, _i.e._ when the Smartmeter was not running 24/7.
 * A materialized view overlays the archive data with the daily table to generate a complete data set. The daily energy bill is calculated from the daily energy consumption. 
 * A second materialized view consolidates the daily data into a monthly summary.
-* pg_cron jobs are created to keep the daily and monthly tables up-to-date. Updates are scheduled every 15 minutes.
+* pg_cron jobs are created to keep the daily and monthly materialized views up-to-date. Updates are scheduled every 15 minutes.
 
 # Installation
 
