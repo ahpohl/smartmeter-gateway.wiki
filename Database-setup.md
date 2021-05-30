@@ -32,7 +32,7 @@ sha512sums=('e9758e1c3dfa12be05a9a24060d46a90299a821e0067690f07ea3356faade5fb3c1
 Build and install the package:
 ```
 $ makepkg -Cfs
-$ pacman -U pg_cron-1.3.1-1-aarch64.pkg.tar.xz
+$ sudo pacman -U pg_cron-1.3.1-1-aarch64.pkg.tar.xz
 ```
 
 # Database setup
