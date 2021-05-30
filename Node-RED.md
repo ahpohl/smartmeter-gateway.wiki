@@ -38,6 +38,6 @@ Next click on the `smartmeter/state` MQTT node and enter the password "mqtt" for
 
 ![Fig: Node Red MQTT password](resources/nodejs/node-red-mqtt-security.png)
 
-Last but not least click on the `postgresql` node and enter the credentials "nodejs" with password "nodejs" into the dialog field:
+Last but not least click on the `postgresql` node and enter the credentials "nodejs" with password "nodejs" into the dialog fields as shown:
 
 ![Fig: Node Red MQTT password](resources/nodejs/node-red-postgres-connection.png) 
