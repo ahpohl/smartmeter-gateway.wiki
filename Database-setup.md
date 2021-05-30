@@ -97,8 +97,8 @@ psql -U postgres < verify.sql
 
 # Import old data into archive
 
-It is not possible to insert or edit the data in the table daily_view directly as it is constantly recreated and updated in the background. 
-In case there is a mistake in the daily energy (i.e. the Smartmeter was not running 24/7) or you have older data from a previous setup you want to import, the scripts have created an archive table which can be edited and updated as you wish. For the import to work, the data needs to written into a csv file with following columns:
+It is not possible to insert or edit the data directly in the table daily_view as it is constantly recreated and updated in the background. 
+Hence, in case there is a mistake in the daily energy (_i.e._ the Smartmeter was not running 24/7) or you have older data from a previous setup you want to import, the scripts have created an archive table for this purpose. The archive table can be edited and updated as you wish. For the import to work, the data needs to written into a csv file with following columns:
 ```
 $ nano archive.csv
 
@@ -115,7 +115,7 @@ The csv file is copied into the table:
 ```
 psql -U postgres -c "\copy "archive" FROM 'archive.csv' DELIMITER ',' CSV HEADER"
 ```
-If you want to make corrections to the already collected daily energy data, you first need to move the data from the daily_view table into the archive (adjust the date range accordingly):
+If you want to make corrections or updates to the already collected daily energy data, you first need to copy the data from the daily_view table into the archive table (adjust the date range accordingly):
 ```
 psql -U postgres -d smartmeter
 
@@ -123,7 +123,7 @@ smartmeter=# INSERT INTO archive (bucket_1d,sensor_id,plan_id,energy_1d,total)
 (SELECT bucket_1d,sensor_id,plan_id,energy_1d,total FROM daily_view 
 WHERE time BETWEEN '2021-01-13 01:00:00+01' AND '2021-01-19 01:00:00+01');
 ```
-Now there is an overlap between the data in the archive and the data in the daily_view table. Therefore the materialized view query needs to be modified to include a date range:
+Now there is probably an overlap between the data range in the archive and the data in the daily_view table. Therefore the materialized view query needs to be modified to filter the overlapping data:
 ```
 psql -U postgres -d smartmeter
 
