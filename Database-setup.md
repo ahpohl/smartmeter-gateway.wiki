@@ -121,9 +121,11 @@ WHERE bucket_1d BETWEEN '2021-05-13 01:00:00+01' AND '2021-05-19 01:00:00+01');
 ```
 Now there is probably an overlap between the data range in the archive and the data in the cagg_daily table. Therefore the daily view needs to be modified to filter the overlapping data:
 ```
-psql -U postgres -d smartmeter
+$ cp /usr/share/smartmeter/postgres/views.sql ~/
+```
+Edit the script and insert the end date of the archive:
+$ nano views.sql
 
-smartmeter=# DROP MATERIALIZED VIEW IF EXISTS daily_view CASCADE;
 CREATE MATERIALIZED VIEW daily_view
 AS
 SELECT
@@ -144,14 +146,14 @@ SELECT
   price,
   rate
 FROM cagg_daily JOIN plan ON cagg_daily.plan_id = plan.id
--- cagg_daily filtered by end date of archive
-WHERE bucket_1d > TIMESTAMP '2021-05-19 01:00:00+01'
+--- insert end time of archive
+WHERE bucket_1d > TIMESTAMP WITH TIME ZONE '2021-05-19 01:00:00+01'
 GROUP BY bucket_1d, energy_1d, total, price, rate
 ORDER BY time;
--- index
-CREATE UNIQUE INDEX daily_idx ON daily_view (time);
--- grant
-GRANT SELECT ON TABLE daily_view TO grafana;
+```
+Recreate the materialized views:
+```
+psql -U postgres -d smartmeter < views.sql
 ```
 
 # Optional: tune TimescaleDB
