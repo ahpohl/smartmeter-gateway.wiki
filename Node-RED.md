@@ -12,12 +12,28 @@ Arch Linux package:
 ```
 $ yaourt -S nodejs-node-red
 ```
-Enable the systemd unit file:
+Enable the systemd unit file.
 ```
 $ systemctl enable nodejs-node-red
 $ systemctl start nodejs-node-red
 ```
-We need some extra nodes, i.e. the MQTT, PostgreSQL and Email clients. Although it is easy to install the nodes with the palette manager in the web gui, it is also possible to install them directly with npm:
+We need some extra nodes, i.e. the PostgreSQL client and email client. Although it is easy to install the nodes with the palette manager in the web gui, it is also possible to install them directly with npm:
 ```
-$ npm 
+$ node-red admin install @digitaloak/node-red-contrib-digitaloak-postgresql 
+$ node-red admin install node-red-node-email
+```
+Restart Node-RED. The web interface is now available at http://YOUR-IP-ADDRESS:1880/.
+
+# Configuration
+
+Import the Smartmeter flow using the gui. Depending if your Node-RED is on a remote host you might need to copy/paste the flow from the command line:
+```
+$ cat /usr/share/smartmeter/nodejs/node-red-flow.json
+```
+Now paste into the import dialog:
+
+
+
+
+
 ```
