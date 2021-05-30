@@ -59,7 +59,7 @@ Create smartmeter and pg_cron databases:
 psql -U postgres -c "CREATE DATABASE smartmeter;"
 psql -U postgres -c "CREATE DATABASE pg_cron;"
 ```
-## Tables, queries and cron jobs
+# Tables, queries and cron jobs
 
 Create smartmeter tables:
 ```
@@ -83,19 +83,23 @@ psql -U postgres < pg_cron.sql
 ```
 Enable overlay with live data (real-time updates):
 ```
-psql -U postgres -c smartmeter
+psql -U postgres -d smartmeter
 smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
 smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
 ```
 
-## Database verification
+# Database verification
 
 Run the following script to verify all tables, queries and jobs have been created successfully:
 ```
 psql -U postgres < verify.sql
 ```
 
-## Optional: tune TimescaleDB
+# Import old data
+
+
+
+# Optional: tune TimescaleDB
 
 Install timescaledb-tune:
 
@@ -110,14 +114,10 @@ $ timescaledb-tune -cpus 4 -memory 4GB -yes
 $ systemctl restart postgresql
 ```
 
-## TimescaleDB upgrade
+# TimescaleDB upgrade
 
 Once in a while the TimescaleDB maintainer release a new package and the Smartmeter database stops working. In order to fix this, the database needs to be upgraded to use the new version of the TimescaleDB library. Connect without loading any plugins and issue the alter extension command:
 ```
 $ psql -X -U postgres -d smartmeter
-
 smartmeter=# ALTER EXTENSION timescaledb UPDATE;
-INFO:  cmd executed: ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only=false) 
-INFO:  cmd executed: ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only=false) 
-ALTER EXTENSION
 ```
