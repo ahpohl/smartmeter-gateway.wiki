@@ -8,3 +8,16 @@ I have chosen Node-RED for this project because it makes it very easy to glue to
 
 # Installation
 
+Arch Linux package:
+```
+$ yaourt -S nodejs-node-red
+```
+Enable the systemd unit file:
+```
+$ systemctl enable nodejs-node-red
+$ systemctl start nodejs-node-red
+```
+We need some extra nodes, i.e. the MQTT, PostgreSQL and Email clients. Although it is easy to install the nodes with the palette manager in the web gui, it is also possible to install them directly with npm:
+```
+$ npm 
+```
