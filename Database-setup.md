@@ -115,7 +115,7 @@ In case you want to make corrections or updates to already collected daily energ
 ```
 psql -U postgres -d smartmeter
 
-INSERT INTO archive (bucket_1d,sensor_id,plan_id,energy_1d,total)
+smartmeter=# INSERT INTO archive (bucket_1d,sensor_id,plan_id,energy_1d,total)
 (SELECT bucket_1d,sensor_id,plan_id,energy_1d,total FROM cagg_daily 
 WHERE bucket_1d BETWEEN '2021-05-13 01:00:00+01' AND '2021-05-19 01:00:00+01');
 ```
