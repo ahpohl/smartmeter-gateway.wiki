@@ -69,7 +69,7 @@ Create archive table:
 ```
 psql -U postgres < archive.sql
 ```
-Create continuous aggregates
+Create continuous aggregates:
 ```
 psql -U postgres < aggregates.sql
 ```
@@ -95,9 +95,68 @@ Run the following script to verify all tables, queries and jobs have been create
 psql -U postgres < verify.sql
 ```
 
-# Import old data
+# Import old data into archive
 
+It is not possible to insert or edit the data in the table daily_view directly as it is constantly recreated and updated in the background. 
+In case there is a mistake in the daily energy (i.e. the Smartmeter was not running 24/7) or you have older data from a previous setup you want to import, the scripts have created an archive table which can be edited and updated as you wish. For the import to work, the data needs to written into a csv file with following columns:
+```
+$ nano archive.csv
 
+bucket_1d,sensor_id,plan_id,energy_1d,total
+2021-03-25T00:00:00Z,1,2,10.271127,4805.073300
+2021-03-26T00:00:00Z,1,2,8.165218,4815.344427
+2021-03-27T00:00:00Z,1,2,8.835051,4823.509645
+2021-03-28T00:00:00Z,1,2,8.583229,4832.344696
+2021-03-29T00:00:00Z,1,2,10.330249,4840.927925
+2021-03-30T00:00:00Z,1,2,8.500888,4851.258174
+2021-03-31T00:00:00Z,1,2,7.259313,4859.759062
+```
+The csv file is copied into the table:
+```
+psql -U postgres -c "\copy "archive" FROM 'archive.csv' DELIMITER ',' CSV HEADER"
+```
+If you want to make corrections to the already collected daily energy data, you first need to move the data from the daily_view table into the archive (adjust the date range accordingly):
+```
+psql -U postgres -d smartmeter
+
+smartmeter=# INSERT INTO archive (bucket_1d,sensor_id,plan_id,energy_1d,total)
+(SELECT bucket_1d,sensor_id,plan_id,energy_1d,total FROM daily_view 
+WHERE time BETWEEN '2021-01-13 01:00:00+01' AND '2021-01-19 01:00:00+01');
+```
+Now there is an overlap between the data in the archive and the data in the daily_view table. Therefore the materialized view query needs to be modified to include a date range:
+```
+psql -U postgres -d smartmeter
+
+smartmeter=# DROP MATERIALIZED VIEW IF EXISTS daily_view CASCADE;
+CREATE MATERIALIZED VIEW daily_view
+AS
+SELECT
+  bucket_1d AS time,
+  energy_1d AS energy,
+  energy_1d * price + rate * 12.0 / 365.0 AS bill,
+  total,
+  price,
+  rate
+FROM archive JOIN plan ON archive.plan_id = plan.id
+GROUP BY bucket_1d, energy_1d, total, price, rate
+UNION
+SELECT
+  bucket_1d AS time,
+  energy_1d AS energy,
+  energy_1d * price + rate * 12.0 / 365.0 AS bill,
+  total,
+  price,
+  rate
+FROM cagg_daily JOIN plan ON cagg_daily.plan_id = plan.id
+-- cagg_daily filtered by end date of archive
+WHERE bucket_1d > TIMESTAMP '2021-03-31 01:00:00+01'
+GROUP BY bucket_1d, energy_1d, total, price, rate
+ORDER BY time;
+-- index
+CREATE UNIQUE INDEX daily_idx ON daily_view (time);
+-- grant
+GRANT SELECT ON TABLE daily_view TO grafana;
+```
 
 # Optional: tune TimescaleDB
 
