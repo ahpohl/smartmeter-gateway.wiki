@@ -39,7 +39,7 @@ $ sudo pacman -U pg_cron-1.3.1-1-aarch64.pkg.tar.xz
 
 Edit the main PostgreSQL config file to enable the TimescaleDB and pg_cron extensions:
 ```
-$ nano /var/lib/postgres/data/postgresql.conf`:
+$ nano /var/lib/postgres/data/postgresql.conf:
 
 shared_preload_libraries = 'timescaledb,pg_cron'        # (change requires restart)
 cron.database_name = 'pg_cron'
