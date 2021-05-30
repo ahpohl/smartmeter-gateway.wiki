@@ -81,18 +81,15 @@ Cron jobs:
 ```
 psql -U postgres < pg_cron.sql
 ```
-Enable overlay with live data (real-time updates) after some testing:
+Run the following script to verify all tables, queries and jobs have been created successfully:
+```
+psql -U postgres < verify.sql
+```
+After some testing, enable overlay with the live data (real-time updates):
 ```
 psql -U postgres -d smartmeter
 smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
 smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
-```
-
-# Database verification
-
-Run the following script to verify all tables, queries and jobs have been created successfully:
-```
-psql -U postgres < verify.sql
 ```
 
 # Import old data into archive
