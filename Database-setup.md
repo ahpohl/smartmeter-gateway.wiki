@@ -16,6 +16,10 @@ Install PostgreSQL and TimescaleDB packages:
 ```
 $ yaourt -S postgresql timescaledb
 ```
+Initialize the postgres database (as root):
+```
+$ su - postgres -c "initdb --locale en_US.UTF-8 -D '/var/lib/postgres/data'"
+```
 Install pg_cron package:
 ```
 $ git clone https://aur.archlinux.org/pg_cron.git
@@ -33,10 +37,6 @@ $ pacman -U pg_cron-1.3.1-1-aarch64.pkg.tar.xz
 
 # Database setup
 
-Initialize the postgres database (as root):
-```
-$ su - postgres -c "initdb --locale en_US.UTF-8 -D '/var/lib/postgres/data'"
-```
 Edit the main PostgreSQL config file to enable the TimescaleDB and pg_cron extensions:
 ```
 $ nano /var/lib/postgres/data/postgresql.conf`:
