@@ -97,8 +97,7 @@ psql -U postgres < verify.sql
 
 # Import old data into archive
 
-It is not possible to insert or edit the data directly in the table daily_view as it is constantly recreated and updated in the background. 
-Hence, in case there is a mistake in the daily energy (_i.e._ the Smartmeter was not running 24/7) or you have older data from a previous setup you want to import, the scripts have created an archive table for this purpose. The archive table can be edited and updated as you wish. For the import to work, the data needs to written into a csv file with following columns:
+It is not possible to insert or edit the data directly in the tables cagg_daily or daily_view as they are constantly recreated and updated in the background. Hence, in case there is a mistake in the daily energy values (_i.e._ the Smartmeter was not running 24/7) or you have older data from a previous setup you want to import, the scripts have created an archive table for this purpose. The archive table can be edited and updated as you wish. For the import to work, the data needs to written into a csv file with following columns:
 ```
 $ nano archive.csv
 
@@ -115,15 +114,15 @@ The csv file is copied into the table:
 ```
 psql -U postgres -c "\copy "archive" FROM 'archive.csv' DELIMITER ',' CSV HEADER"
 ```
-If you want to make corrections or updates to the already collected daily energy data, you first need to copy the data from the daily_view table into the archive table (adjust the date range accordingly):
+If you want to make corrections or updates to the already collected daily energy data, you first need to copy the data from the cagg_daily table into the archive table (adjust the date range accordingly):
 ```
 psql -U postgres -d smartmeter
 
-smartmeter=# INSERT INTO archive (bucket_1d,sensor_id,plan_id,energy_1d,total)
-(SELECT bucket_1d,sensor_id,plan_id,energy_1d,total FROM daily_view 
-WHERE time BETWEEN '2021-01-13 01:00:00+01' AND '2021-01-19 01:00:00+01');
+INSERT INTO archive (bucket_1d,sensor_id,plan_id,energy_1d,total)
+(SELECT bucket_1d,sensor_id,plan_id,energy_1d,total FROM cagg_daily 
+WHERE bucket_1d BETWEEN '2021-05-13 01:00:00+01' AND '2021-05-19 01:00:00+01');
 ```
-Now there is probably an overlap between the data range in the archive and the data in the daily_view table. Therefore the materialized view query needs to be modified to filter the overlapping data:
+Now there is probably an overlap between the data range in the archive and the data in the cagg_daily table. Therefore the daily view needs to be modified to filter the overlapping data:
 ```
 psql -U postgres -d smartmeter
 
@@ -149,7 +148,7 @@ SELECT
   rate
 FROM cagg_daily JOIN plan ON cagg_daily.plan_id = plan.id
 -- cagg_daily filtered by end date of archive
-WHERE bucket_1d > TIMESTAMP '2021-03-31 01:00:00+01'
+WHERE bucket_1d > TIMESTAMP '2021-19-05 01:00:00+01'
 GROUP BY bucket_1d, energy_1d, total, price, rate
 ORDER BY time;
 -- index
