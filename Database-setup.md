@@ -124,6 +124,7 @@ Now there is probably an overlap between the data range in the archive and the d
 $ cp /usr/share/smartmeter/postgres/views.sql ~/
 ```
 Edit the script and insert the end date of the archive:
+```
 $ nano views.sql
 
 CREATE MATERIALIZED VIEW daily_view
