@@ -34,12 +34,10 @@ Now paste the json into the import dialog and click import. Hit `Deploy` and the
 
 ![Fig: Node Red flow import](resources/nodejs/node-red-import.png)
 
-Next enter the MQTT password:
+Next enter the password "mqtt" for user "mqtt":
 
 ![Fig: Node Red MQTT password](resources/nodejs/node-red-mqtt-security.png)
 
-Last but not least the PostgreSQL credentials for Node-RED:
+Last but not least enter the PostgreSQL credentials "nodejs" with password "nodejs" into the dialog field:
 
-![Fig: Node Red MQTT password](resources/nodejs/node-red-postgres-connection.png)
-
-Hit `Deploy` and Node-RED is all setup.
+![Fig: Node Red MQTT password](resources/nodejs/node-red-postgres-connection.png) 
