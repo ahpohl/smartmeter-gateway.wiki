@@ -30,10 +30,16 @@ Import the Smartmeter flow using the gui. Depending if your Node-RED is on a rem
 ```
 $ cat /usr/share/smartmeter/nodejs/node-red-flow.json
 ```
-Now paste into the import dialog:
+Now paste the json into the import dialog and click import. Hit `Deploy` and the flow as shown in the overview section should be there.
 
+![Fig: Node Red flow import](resources/nodejs/node-red-import.png)
 
+Next enter the MQTT password:
 
+![Fig: Node Red MQTT password](resources/nodejs/node-red-mqtt-security.png)
 
+Last but not least the PostgreSQL credentials for Node-RED:
 
-```
+![Fig: Node Red MQTT password](resources/nodejs/node-red-postgres-connection.png)
+
+Hit `Deploy` and Node-RED is all setup.
