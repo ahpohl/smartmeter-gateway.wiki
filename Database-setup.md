@@ -83,6 +83,7 @@ smartmeter=# \dx
 (2 rows)
 ```
 Verify that all tables and views have been created:
+```
 smartmeter=# \d
                     List of relations
  Schema |       Name        |       Type        |  Owner   
