@@ -109,7 +109,7 @@ bucket_1d,sensor_id,plan_id,energy_1d,total
 ```
 The csv file is copied into the table:
 ```
-psql -U postgres -c "\copy "archive" FROM 'archive.csv' DELIMITER ',' CSV HEADER"
+psql -U postgres -d smartmeter -c "\copy "archive" FROM 'archive.csv' DELIMITER ',' CSV HEADER"
 ```
 If you want to make corrections or updates to the already collected daily energy data, you first need to copy the data from the cagg_daily table into the archive table (adjust the date range accordingly):
 ```
