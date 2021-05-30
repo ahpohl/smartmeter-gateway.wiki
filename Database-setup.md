@@ -111,7 +111,7 @@ The csv file is copied into the table:
 ```
 psql -U postgres -d smartmeter -c "\copy "archive" FROM 'archive.csv' DELIMITER ',' CSV HEADER"
 ```
-If you want to make corrections or updates to the already collected daily energy data, you first need to copy the data from the cagg_daily table into the archive table (adjust the date range accordingly):
+In case you want to make corrections or updates to already collected daily energy data, you first need to copy the data from the cagg_daily table into the archive table (adjust the date range accordingly):
 ```
 psql -U postgres -d smartmeter
 
@@ -145,7 +145,7 @@ SELECT
   rate
 FROM cagg_daily JOIN plan ON cagg_daily.plan_id = plan.id
 -- cagg_daily filtered by end date of archive
-WHERE bucket_1d > TIMESTAMP '2021-19-05 01:00:00+01'
+WHERE bucket_1d > TIMESTAMP '2021-05-19 01:00:00+01'
 GROUP BY bucket_1d, energy_1d, total, price, rate
 ORDER BY time;
 -- index
