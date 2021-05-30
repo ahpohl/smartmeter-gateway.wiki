@@ -59,7 +59,9 @@ Create smartmeter and pg_cron databases:
 psql -U postgres -c "CREATE DATABASE smartmeter;"
 psql -U postgres -c "CREATE DATABASE pg_cron;"
 ```
-### Smartmeter tables
+## Tables, queries and cron jobs
+
+Create smartmeter tables:
 ```
 psql -U postgres < smartmeter.sql
 ```
@@ -67,19 +69,19 @@ Create archive table:
 ```
 psql -U postgres < archive.sql
 ```
-### Continuous aggregates
+Create continuous aggregates
 ```
 psql -U postgres < aggregates.sql
 ```
-### Materialized views:
+Create materialized views:
 ```
 psql -U postgres < views.sql
 ```
-### Cron jobs:
+Create cron jobs:
 ```
 psql -U postgres < pg_cron.sql
 ```
-### Overlay with live data (real-time updates):
+Enable overlay with live data (real-time updates):
 ```
 psql -U postgres -c smartmeter
 smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
