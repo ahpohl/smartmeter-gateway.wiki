@@ -2,7 +2,7 @@
 
 The database setup uses [PostgreSQL](https://www.postgresql.org/) with [TimescaleDB](https://www.timescale.com/) and [pg_cron](https://github.com/citusdata/pg_cron) extensions. TimescaleDB was chosen as the time series backend because of the excellent [documentation](https://docs.timescale.com/timescaledb/latest/), its low memory requirements and SQL query language support. In summary the following tables are created:
 * A live table is created and filled every second with raw data from the Smartmeter. A retention policy is setup to delete live data which is older than 7 days to keep space requirements small.
-* Two continuous aggregates are created which consolidate the one second interval energy consumption data into hourly and daily time periods.
+* Two continuous aggregates are created which consolidate the one second live data into a daily energy and into 5-min power averages.
 * An archive table allows to insert older data and to make corrections to the daily data, _i.e._ when the Smartmeter was not running 24/7.
 * A materialized view overlays the archive data with the daily table to generate a complete data set. The daily energy bill is calculated from the daily energy consumption. 
 * A second materialized view consolidates the daily data into a monthly summary.
@@ -88,7 +88,7 @@ psql -U postgres < /usr/share/smartmeter/postgres/verify.sql
 After some testing, enable overlay with the live data (real-time updates):
 ```
 psql -U postgres -d smartmeter
-smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
+smartmeter=# ALTER MATERIALIZED VIEW cagg_power SET (timescaledb.materialized_only = false);
 smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
 ```
 
