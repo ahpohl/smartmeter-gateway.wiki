@@ -63,27 +63,27 @@ psql -U postgres -c "CREATE DATABASE pg_cron;"
 
 Smartmeter tables:
 ```
-psql -U postgres < smartmeter.sql
+psql -U postgres < /usr/share/smartmeter/postgres/smartmeter.sql
 ```
 Archive table:
 ```
-psql -U postgres < archive.sql
+psql -U postgres < /usr/share/smartmeter/postgres/archive.sql
 ```
 Continuous aggregates:
 ```
-psql -U postgres < aggregates.sql
+psql -U postgres < /usr/share/smartmeter/postgres/aggregates.sql
 ```
 Materialized views:
 ```
-psql -U postgres < views.sql
+psql -U postgres < /usr/share/smartmeter/postgres/views.sql
 ```
 Cron jobs:
 ```
-psql -U postgres < pg_cron.sql
+psql -U postgres < /usr/share/smartmeter/postgres/pg_cron.sql
 ```
 Run the following script to verify all tables, queries and jobs have been created successfully:
 ```
-psql -U postgres < verify.sql
+psql -U postgres < /usr/share/smartmeter/postgres/verify.sql
 ```
 After some testing, enable overlay with the live data (real-time updates):
 ```
