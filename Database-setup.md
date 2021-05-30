@@ -51,77 +51,46 @@ $ systemctl start postgresql
 ```
 Create users nodejs and grafana with default passwords:
 ```
-$ psql -U postgres
-CREATE USER nodejs WITH PASSWORD 'nodejs';
-CREATE USER grafana WITH PASSWORD 'grafana';
+psql -U postgres -c "CREATE USER nodejs WITH PASSWORD 'nodejs';"
+psql -U postgres -c "CREATE USER grafana WITH PASSWORD 'grafana';"
 ```
-Create databases, tables, continuous aggregates and views:
+Create smartmeter and pg_cron databases:
 ```
-$ sh database_setup.sh
+psql -U postgres -c "CREATE DATABASE smartmeter;"
+psql -U postgres -c "CREATE DATABASE pg_cron;"
 ```
-Create pg_cron database and jobs:
+### Smartmeter tables
 ```
-$ psql -U postgres -c "CREATE DATABASE pg_cron;"
-$ psql -U postgres < pg_cron.sql
+psql -U postgres < smartmeter.sql
 ```
-Enable overlay with live data (real-time updates):
+Create archive table:
 ```
+psql -U postgres < archive.sql
+```
+### Continuous aggregates
+```
+psql -U postgres < aggregates.sql
+```
+### Materialized views:
+```
+psql -U postgres < views.sql
+```
+### Cron jobs:
+```
+psql -U postgres < pg_cron.sql
+```
+### Overlay with live data (real-time updates):
+```
+psql -U postgres -c smartmeter
 smartmeter=# ALTER MATERIALIZED VIEW cagg_hourly SET (timescaledb.materialized_only = false);
 smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
 ```
 
 ## Database verification
 
-Verify that the timescaledb extension has been enabled:
+Run the following script to verify all tables, queries and jobs have been created successfully:
 ```
-smartmeter=# \dx
-                                      List of installed extensions
-    Name     | Version |   Schema   |                            Description                            
--------------+---------+------------+-------------------------------------------------------------------
- plpgsql     | 1.0     | pg_catalog | PL/pgSQL procedural language
- timescaledb | 2.1.1   | public     | Enables scalable inserts and complex queries for time-series data
-(2 rows)
-```
-Verify that all tables and views have been created:
-```
-smartmeter=# \d
-                    List of relations
- Schema |       Name        |       Type        |  Owner   
---------+-------------------+-------------------+----------
- public | archive           | table             | postgres
- public | cagg_daily        | view              | postgres
- public | cagg_hourly       | view              | postgres
- public | daily_view        | materialized view | postgres
- public | live              | table             | postgres
- public | live_lifetime_seq | sequence          | postgres
- public | monthly_view      | materialized view | postgres
- public | plan              | table             | postgres
- public | plan_id_seq       | sequence          | postgres
- public | sensors           | table             | postgres
- public | sensors_id_seq    | sequence          | postgres
-```
-Verify the pg_cron jobs have been created successfully:
-```
-pg_cron=# select * from cron.job;
- jobid |      schedule      |                    command                     | nodename  | nodeport |  database  | username | active |   jobname    
--------+--------------------+------------------------------------------------+-----------+----------+------------+----------+--------+--------------
-     1 | 13 0 * * *         | DELETE                                        +| localhost |     5432 | pg_cron    | postgres | t      | purge_log
-       |                    |     FROM cron.job_run_details                 +|           |          |            |          |        | 
-       |                    |     WHERE end_time < now() - INTERVAL '3 days' |           |          |            |          |        | 
-     2 | 0,15,30,45 * * * * | REFRESH                                       +| localhost |     5432 | smartmeter | postgres | t      | daily_view
-       |                    |   MATERIALIZED VIEW CONCURRENTLY daily_view    |           |          |            |          |        | 
-     3 | 1,16,31,46 * * * * | REFRESH                                       +| localhost |     5432 | smartmeter | postgres | t      | monthly_view
-       |                    |   MATERIALIZED VIEW CONCURRENTLY monthly_view  |           |          |            |          |        | 
-(3 rows)
-```
-
-Get detailed information of views, aggregates and cron jobs:
-```
-smartmeter=# 
-smartmeter=# SELECT * FROM timescaledb_information.continuous_aggregates;
-smartmeter=# SELECT * FROM timescaledb_information.jobs WHERE application_name LIKE 'Refresh Continuous%';
-pg_cron=# select * from cron.job;
-
+psql -U postgres < verify.sql
 ```
 
 ## Optional: tune TimescaleDB
