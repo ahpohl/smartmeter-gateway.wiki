@@ -6,5 +6,6 @@ On the following pages you find detailed installation and configuration instruct
 3. [Time series database setup](./Database-setup)
 4. [Node-RED flow](./Node-RED)
 5. [Grafana dashboard](./Grafana)
-6. [Arduino based IR reader](./Arduino-IR)
-7. [IR dongle PCB](./IR-Dongle)
+6. [IR dongle PCB](./IR-Dongle)
+7. [Arduino based IR reader](./Arduino-IR)
+
