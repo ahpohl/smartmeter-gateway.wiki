@@ -2,7 +2,7 @@
 
 Initially I have built a circuit on a breadboard with a phototransistor on a long wire connected to an Arduino UNO in UART bridge mode. It worked great for a while, but then I decided to build a more permanent circuit on a self made PCB. The Arduino was replaced with a FT232RL USB to UART bridge ([datasheet](resources/ir-dongle/FT232R_v104.pdf), which is unfortunately not available as a DIP package and makes soldering a bit more difficult. The final assembly on top of the Smartmeter looks like this:
 
-![IR dongle](resources/ir-dongle/smartmeter.png)
+![IR dongle](resources/ir-dongle/smartmeter-full.png)
 
 # Schematic and board layout
 
