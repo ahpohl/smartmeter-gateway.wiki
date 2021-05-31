@@ -22,8 +22,6 @@ The web interface is available at http://YOUR-IP-ADDRESS:3000/login. Log into Gr
 
 ![Fig: Smartmeter dashboard](resources/grafana/grafana-postgresql.png)
 
-Next go to "Dashboards" and "Manage" and then import the json file. In case you are not on the same host where grafana is installed, you need to copy the json string from the command line into the "Import via panel json" field. Then click on "load".
-```
-$ cat /usr/share/smartmeter/grafana/grafana-dashboard.json
-```
+Next go to "Dashboards" and "Manage" and then import the json file. Click on "Upload json file" and browse for the file. The json file is located at `/usr/share/smartmeter/grafana/grafana-dashboard.json` or in the folder `resources/grafana` when installing from source. In case you are not on the same host where grafana is installed, you need to copy/paste the json string from the command line into the "Import via panel json" field. Then click on "Load".
+
 ![Fig: Smartmeter dashboard](resources/grafana/grafana-import.png)
