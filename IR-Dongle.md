@@ -1,6 +1,8 @@
-# Infrared dongle to read Smartmeter IR signal
+# Overview
 
-## Schematic and board layout
+![IR dongle](resources/ir-dongle/smartmeter.png)
+
+# Schematic and board layout
 
 The schematic is based on the [FT232RL](https://ftdichip.com/products/ft232rl/) USB full speed to serial UART protocol converter chip from FTDI:
 
@@ -42,7 +44,7 @@ The bill of materials, parts were purchased from [Reichelt Electronik](https://w
 | 1 | ABS case enclosure | | 129x40x26 mm | SP 2090 SW |
 | 1 | Photo PCB, single-sided | | 160x100 mm | BEL 160X100-1 |
 
-## PCB process
+# PCB process
 
 The board layout was created from the schematic using [EAGLE CAD](https://www.autodesk.com/products/eagle/free-download) and the CAM output loaded in [Gerbv](https://sourceforge.net/projects/gerbv/) for printing:
 
@@ -56,7 +58,7 @@ After cutting, sanding and drilling the holes with a battery powered screwdriver
 
 The dimensions for the case holes and cutouts are given in the Smartmeter [manual](https://github.com/ahpohl/smartmeter/blob/master/resources/ebz/ebz_manual.pdf).
 
-## Deployment
+# Deployment
 
 In order to enable the on-board LED, the programmable outputs C0 and C1 were swapped with the [FT_PROG](https://ftdichip.com/utilities/) application:
 
