@@ -1,5 +1,7 @@
 # Overview
 
+The final assembly on top of the smartmeter looks like this:
+
 ![IR dongle](resources/ir-dongle/smartmeter.png)
 
 # Schematic and board layout
