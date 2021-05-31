@@ -1,25 +1,18 @@
 # Overview
 
-The final assembly on top of the smartmeter looks like this:
+Initially I have built a circuit on a breadboard with a phototransistor on a long wire connected to an Arduino UNO in UART bridge mode. It worked great for a while, but then I decided to build a more permanent circuit on a self made PCB. The Arduino was replaced with a FT232RL USB to UART bridge ([datasheet](resources/ir-dongle/FT232R_v104.pdf), which is unfortunately not available as a DIP package and makes soldering a bit more difficult. The final assembly on top of the Smartmeter looks like this:
 
 ![IR dongle](resources/ir-dongle/smartmeter.png)
 
 # Schematic and board layout
 
-The schematic is based on the [FT232RL](https://ftdichip.com/products/ft232rl/) USB full speed to serial UART protocol converter chip from FTDI:
+I designed the circuit and board using the popular EAGLE sofware from Autodesk. The IR signal from the energy meter is received with an Osram SFH309 phototransistor and converted to digital TTL level using a LM324 operation amplifier. The op amp circuit is working as a voltage comparator giving non-inverting Schmitt trigger output. The TX signal is connected to the FT232RL, which transmits the signal to the USB host.
 
 ![IR dongle schematic](resources/ir-dongle/schematic.png)
 
-The IR signal from the energy meter is received with an Osram SFH309 phototransistor and converted to digital TTL level using a LM324 operation amplifier. The op amp circuit is working as a voltage comparator giving non-inverting Schmitt trigger output.
+Initially I used the [MCP2221](https://www.microchip.com/wwwproducts/en/MCP2221) I2C/UART USB bridge from Microchip (in DIP package) until I found out that it doesn't support the 7-bit data mode required by the OD-type Smartmeter installed in my house.
 
-Initially I used the [MCP2221](https://www.microchip.com/wwwproducts/en/MCP2221) I2C/UART USB bridge from Microchip (in DIP package) until I found out that it doesn't support the required 7-bit data mode. The OD-type Smartmeter installed in my house sends data with the following parameters:
-
-* baud rate: 9600
-* data bits: 7
-* parity: even
-* stop bits: 1
-
-The bill of materials, parts were purchased from [Reichelt Electronik](https://www.reichelt.de/):
+Here is the bill of materials with order numbers from [Reichelt Electronik](https://www.reichelt.de/) required to build the circuit:
 
 | Quantity | Type | Value | Package | Order No. |  
 | --- | --- | --- | --- | --- |
@@ -46,9 +39,13 @@ The bill of materials, parts were purchased from [Reichelt Electronik](https://w
 | 1 | ABS case enclosure | | 129x40x26 mm | SP 2090 SW |
 | 1 | Photo PCB, single-sided | | 160x100 mm | BEL 160X100-1 |
 
+Here is a screenshot of the final board layout:
+
+![IR dongle schematic](resources/ir-dongle/board-layout.png)
+
 # PCB process
 
-The board layout was created from the schematic using [EAGLE CAD](https://www.autodesk.com/products/eagle/free-download) and the CAM output loaded in [Gerbv](https://sourceforge.net/projects/gerbv/) for printing:
+The CAM output was loaded in [Gerbv](https://sourceforge.net/projects/gerbv/) for printing.
 
 ![Gerbv layers](resources/ir-dongle/gerbv_layers.png)
 
