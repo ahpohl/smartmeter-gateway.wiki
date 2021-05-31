@@ -39,7 +39,7 @@ Here is the bill of materials with order numbers from [Reichelt Electronik](http
 | 1 | ABS case enclosure | | 129x40x26 mm | SP 2090 SW |
 | 1 | Photo PCB, single-sided | | 160x100 mm | BEL 160X100-1 |
 
-Here is a screenshot of the final board layout:
+The final board layout looks like this:
 
 ![IR dongle schematic](resources/ir-dongle/board-layout.png)
 
