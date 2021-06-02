@@ -112,11 +112,11 @@ UPDATE sensors SET
   device_id = '1EBZ0100507409'
 WHERE "id" = '1';
 ``` 
-The default electricity tafiff set in the Smartmeter configuration file most likely needs to be updated as well to match your actual plan.
+The default electricity tafiff set in the Smartmeter configuration file most likely needs to be updated as well to match your actual plan:
 ```
 UPDATE plan SET price = '0.2426', rate = '14.66' WHERE id = '1';
 ```
-If your contract finishes or your plan changes for any reason, you can update the configuration file and insert the new plan into the table. For example:
+If your contract finishes or your plan changes for any reason, you need to update the configuration file and insert the new plan information into the plan table. For example:
 ```
 INSERT INTO plan (id, price, rate) VALUES ('2', '0.2154', '15.99');
 ```
