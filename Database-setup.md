@@ -92,10 +92,9 @@ smartmeter=# ALTER MATERIALIZED VIEW cagg_power SET (timescaledb.materialized_on
 smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
 ```
 
-# Customize setup
+# Customize your setup
 
-The smartmeter sql script prepopulates the sensors and plan tables with default meta data. The Smartmeter IDs need to be update to reflect the actual hardware. The IDs are transmitted in the beginning of the raw datagram:
-
+The `smartmeter.sql` script pre-populates the sensors and plan tables with default meta data. The Smartmeter IDs need to be update to reflect the actual hardware, which are transmitted in the beginning of the raw datagram:
 ```
 $ picocom -b 9600 -d 7 -y e /dev/ttyUSB0
 
