@@ -1,16 +1,18 @@
 # Overview
 
-Initially I have built a circuit on a breadboard with a phototransistor on a long wire connected to an Arduino UNO in UART bridge mode. It worked great for a while, but then I decided to build a more permanent circuit on a self made PCB. The Arduino was replaced with a FT232RL USB to UART bridge ([datasheet](resources/ir-dongle/FT232R_v104.pdf), which is unfortunately not available as a DIP package and makes soldering a bit more difficult. The final assembly on top of the Smartmeter looks like this:
+Initially I have built a [circuit on a breadboard]((./Arduino-IR)) with a phototransistor at the end of a long wire connected to an Arduino UNO. It worked great for a while, but then I decided to build a more permanent circuit on a self made PCB. The Arduino was replaced with a FT232RL USB to UART bridge ([datasheet](resources/ir-dongle/FT232R_v104.pdf). The final assembly on top of the Smartmeter looks like this:
 
 ![IR dongle](resources/ir-dongle/smartmeter-full.png)
 
 # Schematic and board layout
 
-I designed the circuit and board using the popular EAGLE sofware from Autodesk. The IR signal from the energy meter is received with an Osram SFH309 phototransistor and converted to digital TTL level using a LM324 operation amplifier. The op amp circuit is working as a voltage comparator giving non-inverting Schmitt trigger output. The TX signal is connected to the FT232RL, which transmits the signal to the USB host.
+I designed the circuit and board using the popular [EAGLE sofware](https://www.autodesk.com/products/eagle/free-download) from Autodesk. The IR signal from the energy meter is received with an Osram SFH309 phototransistor and converted to digital TTL level using a LM324 operation amplifier. The op amp circuit is working as a voltage comparator giving non-inverting Schmitt trigger output. The TX signal is connected to the FT232RL, which transmits the signal to the USB host. Initially I used the [MCP2221](https://www.microchip.com/wwwproducts/en/MCP2221) I2C/UART USB bridge from Microchip (in DIP package) until I found out that it doesn't support the 7-bit data mode required by the OD-type Smartmeter installed in my house.
 
 ![IR dongle schematic](resources/ir-dongle/schematic.png)
 
-Initially I used the [MCP2221](https://www.microchip.com/wwwproducts/en/MCP2221) I2C/UART USB bridge from Microchip (in DIP package) until I found out that it doesn't support the 7-bit data mode required by the OD-type Smartmeter installed in my house.
+The final board layout looks like this:
+
+![IR dongle schematic](resources/ir-dongle/board-layout.png)
 
 Here is the bill of materials with order numbers from [Reichelt Electronik](https://www.reichelt.de/) required to build the circuit:
 
@@ -39,19 +41,20 @@ Here is the bill of materials with order numbers from [Reichelt Electronik](http
 | 1 | ABS case enclosure | | 129x40x26 mm | SP 2090 SW |
 | 1 | Photo PCB, single-sided | | 160x100 mm | BEL 160X100-1 |
 
-The final board layout looks like this:
-
-![IR dongle schematic](resources/ir-dongle/board-layout.png)
-
 # PCB process
 
-The CAM output was loaded in [Gerbv](https://sourceforge.net/projects/gerbv/) for printing.
+The CAM output from the EAGLE CAM processor was loaded into [Gerbv](https://sourceforge.net/projects/gerbv/). Gerbv allows to overlay different files making a great layer mask. You need to overlay the profile, drill and bottom copper layers and choose black, white and black colors, respectively. Make sure to disable the "Show cross on drill holes" option in the View menu.
 
 ![Gerbv layers](resources/ir-dongle/gerbv_layers.png)
 
-The negative layout was printed onto transparent paper and the positive photo PCB (Bungard) exposed to UV light for 45 seconds (ProMa UV Belichter 1). Instructions for processing the PCB can be found [here](https://www.bungard.de/images/downloads/anleitungen/pos_basis_anleitung_d.pdf). The exposed PCB was developed using NaOH solution for 2:30 minutes and etched in NaPS solution for about 30 min. in a plastic tray.
+To make a PCB, the following steps were done. Further Instructions for processing the PCB can be found [here](https://www.bungard.de/images/downloads/anleitungen/pos_basis_anleitung_d.pdf).
+* The layer mask was printed onto [transparent paper](https://www.amazon.de/Hahnem%C3%BChle-10622701-Transparentpapierbl%C3%B6cke-Skizzenpapierbl%C3%B6cke-transparentBlock/dp/B000PVFG7Q).
+* The mask was layed flat onto the glass of the [ProMa UV Belichter 1](https://www.reichelt.de/uv-belichtungsgeraet-nutzflaeche-160x250mm-uv-belichter-1-p22190.html?&trstct=pos_1&nbc=1) with the printed side up facing the PCB
+* The [positive photo PCB](https://www.reichelt.de/fotoplatine-einseitig-160x100mm-1-5mm-35--bel-160x100-1-p33767.html?&nbc=1) was exposed to UV light for 45 seconds.
+* The exposed PCB was developed using NaOH solution for 2:30 minutes followed by
+* etching in NaPS solution for about 30 min. in a plastic tray
 
-After cutting, sanding and drilling the holes with a battery powered screwdriver the components were soldered onto the PCB. Unfortunately the FT232RL is not available as a through hole DIP package. A good tutorial for soldering the SMD chip I found on [youtube](https://youtu.be/-l5D2em4PBI). The SMD pads were thoroughly cleaned with isopropyl alcohol and pre-tinned before soldering as shown in the video.
+After cutting, sanding and drilling the holes with a battery powered screwdriver the components were soldered onto the PCB. Unfortunately the FT232RL is not available as a through hole DIP package. A good tutorial for soldering the SMD chip I found on [youtube](https://youtu.be/-l5D2em4PBI). The SMD pads were thoroughly cleaned with [isopropyl alcohol](https://hoefer-shop.de/technische-chemikalien/isopropanol/1-liter) and pre-tinned before soldering as shown in the video.
 
 ![board](resources/ir-dongle/board.png)
 
