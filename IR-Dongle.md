@@ -43,7 +43,7 @@ Bill of materials with order numbers from [Reichelt Electronik](https://www.reic
 
 # PCB process
 
-The CAM output from the EAGLE CAM processor was loaded into [Gerbv](https://sourceforge.net/projects/gerbv/). Gerbv allows to overlay different files making a great layer mask. You need to overlay the profile, drill and bottom copper layers and choose black, white and black colors, respectively. Make sure to disable the "Show cross on drill holes" option in the View menu.
+The CAM output from the EAGLE CAM processor was loaded into [Gerbv](https://sourceforge.net/projects/gerbv/). Gerbv allows to overlay different CAM layers making up the final layer mask. Specifically, you need to overlay the profile, drill and bottom copper layers and choose black, white and black colors, respectively. Make sure to disable the "Show cross on drill holes" option in the View menu.
 
 ![Gerbv layers](resources/ir-dongle/gerbv_layers.png)
 
