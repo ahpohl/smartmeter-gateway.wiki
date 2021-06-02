@@ -43,13 +43,12 @@ Bill of materials with order numbers from [Reichelt Electronik](https://www.reic
 
 # PCB process
 
-The CAM output from the EAGLE CAM processor was loaded into [Gerbv](https://sourceforge.net/projects/gerbv/). Gerbv allows to overlay different CAM layers making up the final layer mask. Specifically, you need to overlay the profile, drill and bottom copper layers and choose black, white and black colors, respectively. Make sure to disable the "Show cross on drill holes" option in the View menu.
+The CAM output from the EAGLE CAM processor was loaded into [Gerbv](https://sourceforge.net/projects/gerbv/). Gerbv allows to overlay different CAM layers making up the final layer mask. Specifically, you need to overlay the profile, drill and bottom copper layers and choose black, white and black colors, respectively. Make sure to disable the "Show cross on drill holes" option in the View menu. The layer mask was printed onto [transparent paper](https://www.amazon.de/Hahnem%C3%BChle-10622701-Transparentpapierbl%C3%B6cke-Skizzenpapierbl%C3%B6cke-transparentBlock/dp/B000PVFG7Q).
 
 ![Gerbv layers](resources/ir-dongle/gerbv_layers.png)
 
-To make a PCB, the following steps were done. Further Instructions for processing the PCB can be found [here](https://www.bungard.de/images/downloads/anleitungen/pos_basis_anleitung_d.pdf).
-* The layer mask was printed onto [transparent paper](https://www.amazon.de/Hahnem%C3%BChle-10622701-Transparentpapierbl%C3%B6cke-Skizzenpapierbl%C3%B6cke-transparentBlock/dp/B000PVFG7Q).
-* The mask was layed flat onto the glass of the [ProMa UV Belichter 1](https://www.reichelt.de/uv-belichtungsgeraet-nutzflaeche-160x250mm-uv-belichter-1-p22190.html?&trstct=pos_1&nbc=1) with the printed side up facing the PCB
+Further Instructions for processing the PCB can be found [here](https://www.bungard.de/images/downloads/anleitungen/pos_basis_anleitung_d.pdf). To make the PCB, the following steps were done: 
+* The printed layer mask was laid flat onto the glass of a [ProMa UV Belichter 1](https://www.reichelt.de/uv-belichtungsgeraet-nutzflaeche-160x250mm-uv-belichter-1-p22190.html?&trstct=pos_1&nbc=1) with the printed side pointing upward facing the PCB
 * The [positive photo PCB](https://www.reichelt.de/fotoplatine-einseitig-160x100mm-1-5mm-35--bel-160x100-1-p33767.html?&nbc=1) was exposed to UV light for 45 seconds.
 * The exposed PCB was developed using NaOH solution for 2:30 minutes followed by
 * etching in NaPS solution for about 30 min. in a plastic tray
