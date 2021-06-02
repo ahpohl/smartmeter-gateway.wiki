@@ -1,6 +1,6 @@
 # Overview
 
-Initially I have built a [circuit on a breadboard](./Arduino-IR) with a phototransistor at the end of a long wire connected to an Arduino UNO. It worked great for a while, but then I decided to build a more permanent circuit on a self made PCB. The Arduino was replaced with a FT232RL USB to UART bridge ([datasheet](resources/ir-dongle/FT232R_v104.pdf). The final assembly on top of the Smartmeter looks like this:
+Initially I have built a [circuit on a breadboard](./Arduino-IR) with a phototransistor at the end of a long wire connected to an Arduino UNO. It worked great for a while, but then I decided to build a more permanent circuit on a self made PCB. The Arduino was replaced with a FT232RL USB to UART bridge ([datasheet](resources/ir-dongle/FT232R_v104.pdf)). The final assembly on top of the Smartmeter looks like this:
 
 ![IR dongle](resources/ir-dongle/smartmeter-full.png)
 
