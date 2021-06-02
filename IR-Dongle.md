@@ -58,6 +58,6 @@ After cutting, sanding and drilling (with a battery powered screwdriver) the com
 
 # Deployment
 
-In order to enable the on-board LED, the programmable outputs C0 and C1 were swapped with the [FT_PROG](https://ftdichip.com/utilities/) application:
+In order to enable the on-board LED, the programmable outputs C0 and C1 need to be swapped with the [FT_PROG](https://ftdichip.com/utilities/) application (C0 -> fdfd, C1 -> dfdf)
 
 ![FT Prog programmer](resources/ir-dongle/FT_Prog.png)
