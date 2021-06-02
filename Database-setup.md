@@ -92,6 +92,36 @@ smartmeter=# ALTER MATERIALIZED VIEW cagg_power SET (timescaledb.materialized_on
 smartmeter=# ALTER MATERIALIZED VIEW cagg_daily SET (timescaledb.materialized_only = false);
 ```
 
+# Customize setup
+
+The smartmeter sql script prepopulates the sensors and plan tables with default meta data. The Smartmeter IDs need to be update to reflect the actual hardware. The IDs are transmitted in the beginning of the raw datagram:
+
+```
+$ picocom -b 9600 -d 7 -y e /dev/ttyUSB0
+
+/EBZ5DD3BZ06ETA_107                # serial number
+1-0:0.0.0*255(1EBZ0100507409)      # custom ID
+1-0:96.1.0*255(1EBZ0100507409)     # device ID
+....
+```
+Issue the update query:
+```
+$ psql -U postgres -d smartmeter
+UPDATE sensors SET 
+  serial = 'EBZ5DD3BZ06ETA_107', 
+  custom_id = '1EBZ0100507409', 
+  device_id = '1EBZ0100507409'
+WHERE "id" = '1';
+``` 
+The default electricity tafiff set in the Smartmeter configuration file most likely needs to be updated as well to match your actual plan.
+```
+UPDATE plan SET price = '0.2426', rate = '14.66' WHERE id = '1';
+```
+If your contract finishes or your plan changes for any reason, you can update the configuration file and insert the new plan into the table. For example:
+```
+INSERT INTO plan (id, price, rate) VALUES ('2', '0.2154', '15.99');
+```
+
 # Import old data into archive
 
 It is not possible to insert or edit the data directly in the tables cagg_daily or daily_view as they are constantly recreated and updated in the background. Hence, in case there is a mistake in the daily energy values (_i.e._ the Smartmeter was not running 24/7) or you have older data from a previous setup you want to import, the scripts have created an archive table for this purpose. The archive table can be edited and updated as you wish. For the import to work, the data needs to written into a csv file with following columns:
