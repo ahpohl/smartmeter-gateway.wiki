@@ -2,7 +2,7 @@
 
 Initially the Smartmeter IR signal was read with an Arduino and a phototransistor.
 
-
+![Arduino IR](./resources/ir-dongle/IR_Arduino.png)
 
 # Board and schematic
 
