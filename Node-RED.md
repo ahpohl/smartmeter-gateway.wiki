@@ -19,8 +19,8 @@ $ systemctl start nodejs-node-red
 ```
 We need some extra nodes, i.e. the PostgreSQL client and email client. Although it is easy to install the nodes with the palette manager in the web gui, it is also possible to install them directly with npm:
 ```
-$ node-red admin install @digitaloak/node-red-contrib-digitaloak-postgresql 
-$ node-red admin install node-red-node-email
+$ npm install @digitaloak/node-red-contrib-digitaloak-postgresql 
+$ npm install node-red-node-email
 ```
 Restart Node-RED. The web interface is now available at http://YOUR-IP-ADDRESS:1880/.
 
@@ -28,8 +28,8 @@ Restart Node-RED. The web interface is now available at http://YOUR-IP-ADDRESS:1
 
 Import the Smartmeter flow directly from the command line:
 ```
-cd /usr/share/smartmeter/nodejs
-curl -X POST http://YOUR-IP-ADDRESS:1880/flows -H 'content-type: application/json' -d @node-red-flow
+$ cd /usr/share/smartmeter/nodejs
+$ curl -X POST http://YOUR-IP-ADDRESS:1880/flows -H 'content-type: application/json' -d @node-red-flow
 ```
 Alternatively import the Smartmeter flow using the gui. Depending if your Node-RED is on a remote host you might need to copy/paste the flow from the command line:
 ```
