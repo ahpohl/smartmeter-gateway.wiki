@@ -26,7 +26,11 @@ Restart Node-RED. The web interface is now available at http://YOUR-IP-ADDRESS:1
 
 # Configuration
 
-Import the Smartmeter flow using the gui. Depending if your Node-RED is on a remote host you might need to copy/paste the flow from the command line:
+Import the Smartmeter flow directly from the command line:
+```
+curl -X POST http://YOUR-IP-ADDRESS:1880/flows -H 'content-type: application/json' -d @node-red-flow
+```
+Alternatively import the Smartmeter flow using the gui. Depending if your Node-RED is on a remote host you might need to copy/paste the flow from the command line:
 ```
 $ cat /usr/share/smartmeter/nodejs/node-red-flow.json
 ```
