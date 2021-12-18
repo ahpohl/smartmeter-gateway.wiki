@@ -233,7 +233,7 @@ The `postgres-archive.sh` script copies the WAL log files to the NAS using the r
 
 RSYNC_PASSWORD="YOUR SECRET PASSWORD"
 export RSYNC_PASSWORD
-PGDATA="/srv/storage/postgres/data"
+PGDATA="/var/lib/postgres/data"
 WALPATH=$1
 WALFILE=$2
 
@@ -267,7 +267,7 @@ The `postgres-restore.sh` script is very similar to the archive script, except s
 
 RSYNC_PASSWORD="YOUR SECRET PASSWORD"
 export RSYNC_PASSWORD
-PGDATA="/srv/storage/postgres/data"
+PGDATA="/var/lib/postgres/data"
 WALPATH=$1
 WALFILE=$2
 
