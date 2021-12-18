@@ -275,4 +275,4 @@ rsync -aq --ignore-existing admin@syno.fritz.box::NetBackup/wal/$WALFILE $PGDATA
 exit $?
 ```
 
-As soon as the postgres server is started, it automatically begins to replay the write ahead logs between the time of the base backup and latest WAL files copied to the NAS. Once this process is finished, archival mode can be safely enabled again.
+As soon as the postgres server is started, it automatically begins to replay the write ahead logs between the time of the base backup and latest WAL files available on the NAS folder. Once this process is finished, archival mode can be safely enabled again.
