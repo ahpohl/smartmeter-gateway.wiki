@@ -214,3 +214,41 @@ Once in a while the TimescaleDB maintainer release a new package and the Smartme
 ```
 $ psql -X -U postgres -d smartmeter -c "ALTER EXTENSION timescaledb UPDATE;"
 ```
+
+# Backup and restore
+
+In case of a database failure, a regular backup can save your valuable smartmeter data. In this section I will cover my database backup strategy and how to recover from a complete data loss. The postgres data directory gets copied once a week to a folder on my NAS server. This is equivalent to a PostgreSQL base backup with the `pg_basebackup` utility. For the very recent data I use the continuous write-ahead-log (WAL) archiving feature which allows for point-in-time recovery up to a few hours in the past. The log records records every change made to the database files and can be restored by replaying the log entries made since the last checkpoint. For details how this works see the PostgreSQL [documentation](https://www.postgresql.org/docs/14/continuous-archiving.html).
+
+Automatic WAL archiving needs to be enabled in `postgresql.conf`:
+```
+archive_mode = on
+archive_command = '/usr/local/bin/postgres-archive.sh %p %f'
+wal_buffers = 16MB
+```
+
+The `postgres-archive.sh` script copies the WAL log files to the NAS using the rsync protocol:
+
+```
+#!/bin/bash
+
+RSYNC_PASSWORD="YOUR SECRET PASSWORD"
+export RSYNC_PASSWORD
+PGDATA="/srv/storage/postgres/data"
+WALPATH=$1
+WALFILE=$2
+
+rsync -aq --ignore-existing $PGDATA/$WALPATH admin@syno.fritz.box::NetBackup/wal/$WALFILE
+exit $?
+```
+
+WAL log files which are older than 30 days are automatically deleted from the NetBackup folder on the NAS. Log files are 16 MB each take about 5 GB space in total. The Synology task scheduler executes the following command daily:
+
+```
+find /volume1/NetBackup/wal -mtime +30 -delete
+```
+
+In order to restore the data from the NAS folder, we need to first copy the `PGDATA` folder back to the postgres data directory:
+
+```
+
+```
