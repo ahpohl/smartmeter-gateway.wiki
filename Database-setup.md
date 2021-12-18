@@ -241,7 +241,7 @@ rsync -aq --ignore-existing $PGDATA/$WALPATH admin@syno.fritz.box::NetBackup/wal
 exit $?
 ```
 
-WAL log files which are older than 30 days are automatically deleted from the NetBackup folder on the NAS. Log files are 16 MB each take about 5 GB space in total. The Synology task scheduler executes the following command daily:
+WAL log files which are older than 30 days are automatically deleted from the NetBackup folder on the NAS. Log files are 16 MB each take and about 5 GB space in total. The Synology task scheduler executes the following command daily:
 
 ```
 find /volume1/NetBackup/wal -mtime +30 -delete
@@ -250,5 +250,29 @@ find /volume1/NetBackup/wal -mtime +30 -delete
 In order to restore the data from the NAS folder, we need to first copy the `PGDATA` folder back to the postgres data directory:
 
 ```
+rsync -av admin@syno.fritz.box::NetBackup/postgres/data/* /var/lib/postgres/data
+```
+
+Next we need to tell the server how to restore the WAL files. Most importantly we need to disable the archival mode to prevent overwriting the WAL backup files on the NAS. In `postgresql.conf`:
 
 ```
+archive_mode = off
+restore_command = '/usr/local/bin/postgres-restore.sh %p %f'
+```
+
+The `postgres-restore.sh` script is very similar to the archive script, except source and destination directories are swapped:
+
+```
+#!/bin/bash
+
+RSYNC_PASSWORD="YOUR SECRET PASSWORD"
+export RSYNC_PASSWORD
+PGDATA="/srv/storage/postgres/data"
+WALPATH=$1
+WALFILE=$2
+
+rsync -aq --ignore-existing admin@syno.fritz.box::NetBackup/wal/$WALFILE $PGDATA/$WALPATH
+exit $?
+```
+
+As soon as the postgres server is started, it automatically begins to replay the write ahead logs between the time of the base backup and latest WAL files copied to the NAS. Once this process is finished, archival mode can be safely enabled again.
