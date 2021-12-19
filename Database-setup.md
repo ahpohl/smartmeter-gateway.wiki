@@ -272,4 +272,7 @@ rsync -aq --ignore-existing admin@syno.fritz.box::NetBackup/wal/$WALFILE $PGDATA
 exit $?
 ```
 
-When  the postgresql server is started, it begins to replay the write ahead logs between the time of the base backup and latest WAL files available on the remote folder. Once this process is finished, archival mode can be safely enabled again.
+When  the postgresql server is started, it begins to replay the write ahead logs between the time of the base backup and the WAL files available on the remote folder:
+```
+journalctl -f --unit postgresql
+```
