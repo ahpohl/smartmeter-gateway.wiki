@@ -217,17 +217,16 @@ $ psql -X -U postgres -d smartmeter -c "ALTER EXTENSION timescaledb UPDATE;"
 
 # Backup and restore
 
-In case of a database failure, a regular backup can save your valuable smartmeter data. In this section I will cover my database backup strategy and how to recover from a complete data loss. The postgres data directory gets copied once a week to a folder on my NAS server. This is equivalent to a PostgreSQL base backup with the `pg_basebackup` utility. For the very recent data I use the continuous write-ahead-log (WAL) archiving feature which allows for point-in-time recovery up to a few hours in the past. The log records records every change made to the database files and can be restored by replaying the log entries made since the last checkpoint. For details how this works see the PostgreSQL [documentation](https://www.postgresql.org/docs/14/continuous-archiving.html).
+In this section I will cover my database backup strategy and how to recover from a complete data loss using the point-in-time recovery. The postgres data directory gets copied once a week to a remote folder on my NAS server while the server is offline for a short time. This is equivalent to a PostgreSQL base backup taken with the `pg_basebackup` utility. For the very recent data I use continuous write-ahead-log (WAL) archiving which allows for point-in-time recovery. The WAL log records every change made to the database files and is replayed since the last checkpoint. For details how this works see the PostgreSQL [documentation](https://www.postgresql.org/docs/14/continuous-archiving.html).
 
-Automatic WAL archiving needs to be enabled in `postgresql.conf`:
+Enable automatic WAL archiving in `postgresql.conf`:
 ```
 archive_mode = on
 archive_command = '/usr/local/bin/postgres-archive.sh %p %f'
 wal_buffers = 16MB
 ```
 
-The `postgres-archive.sh` script copies the WAL log files to the NAS using the rsync protocol:
-
+The `postgres-archive.sh` script copies the WAL log files to the remote folder using the rsync protocol:
 ```
 #!/bin/bash
 
@@ -241,27 +240,25 @@ rsync -aq --ignore-existing $PGDATA/$WALPATH admin@syno.fritz.box::NetBackup/wal
 exit $?
 ```
 
-WAL log files which are older than 30 days are automatically deleted from the NetBackup folder on the NAS. Log files are 16 MB each take and about 5 GB space in total. The Synology task scheduler executes the following command daily:
-
+WAL log files which are older than 30 days are automatically deleted from the remote folder on the NAS. The log files, which take about 5 GB space in total, are pruned daily using the following command:
 ```
 find /volume1/NetBackup/wal -mtime +30 -delete
 ```
 
-In order to restore the data from the NAS folder, we need to first copy the `PGDATA` folder back to the postgres data directory:
-
+To restore the data from the remote folder, we need to copy the `PGDATA` folder back to the database server, delete previous WAL files and create a special file which triggers the WAL logfile replay:
 ```
 rsync -av admin@syno.fritz.box::NetBackup/postgres/data/* /var/lib/postgres/data
+rm -rf pg_wal/* pg_dynshmem/* pg_notify/* pg_serial/* pg_snapshots/* pg_stat_tmp/* pg_subtrans/*
+touch recovery.signal
 ```
 
-Next we need to tell the server how to restore the WAL files. Most importantly we need to disable the archival mode to prevent overwriting the WAL backup files on the NAS. In `postgresql.conf`:
-
+Next we need to enable the replay of the WAL log files. Most importantly archival mode must be disabled on the server to prevent overwriting the WAL backup files on the remote folder. In `postgresql.conf`:
 ```
 archive_mode = off
 restore_command = '/usr/local/bin/postgres-restore.sh %p %f'
 ```
 
-The `postgres-restore.sh` script is very similar to the archive script, except source and destination directories are swapped:
-
+The `postgres-restore.sh` script is very similar to the `postgres-archive.sh` script, except source and destination directories are swapped:
 ```
 #!/bin/bash
 
@@ -275,4 +272,4 @@ rsync -aq --ignore-existing admin@syno.fritz.box::NetBackup/wal/$WALFILE $PGDATA
 exit $?
 ```
 
-As soon as the postgres server is started, it automatically begins to replay the write ahead logs between the time of the base backup and latest WAL files available on the NAS folder. Once this process is finished, archival mode can be safely enabled again.
+When  the postgresql server is started, it begins to replay the write ahead logs between the time of the base backup and latest WAL files available on the remote folder. Once this process is finished, archival mode can be safely enabled again.
