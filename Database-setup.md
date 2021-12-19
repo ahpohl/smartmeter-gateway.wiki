@@ -272,7 +272,8 @@ rsync -aq --ignore-existing admin@syno.fritz.box::NetBackup/wal/$WALFILE $PGDATA
 exit $?
 ```
 
-When  the postgresql server is started, it begins to replay the write ahead logs between the time of the base backup and the WAL files available on the remote folder:
+When  the postgresql server is started, it begins to replay the write ahead logs between the time of the base backup and the WAL files available on the remote folder. Verify that the process completed successfully:
 ```
 journalctl -f --unit postgresql
+psql -U postgres -d smartmeter -c "SELECT time FROM live ORDER BY time DESC LIMIT 1"
 ```
