@@ -74,7 +74,7 @@ plan_basic_rate 14.66
 plan_price_kwh 0.2426
 ```
 
-# Startup:
+# Startup
 
 If the daemon is installed from source, I recommend running the daemon under a dedicated user `smartmeter` and enable some of the systemd `Protect*` sandboxing features. The Arch Linux package creates the user for you and contains a systemd service unit:
 ```
