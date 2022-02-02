@@ -149,17 +149,20 @@ SELECT * FROM archive ORDER BY bucket_1d DESC LIMIT 1;
 
        bucket_1d        | sensor_id | plan_id |    energy_1d     |     total     
 ------------------------+-----------+---------+------------------+---------------
- 2022-01-15 01:00:00+01 |         1 |       2 | 6.28441928000029 | 7816.79017053
+ 2022-03-28 01:00:00+01 |         1 |       2 | 6.28441928000029 | 7816.79017053
 ```
-Then you export the unprocessed data from the `cagg_daily` table and import the edited and processed CSV file `daily.csv` into the `archive` table:
+Then you export the unprocessed data from the `cagg_daily` table:
 ```
-psql -U postgres -d smartmeter -c "COPY (SELECT * FROM cagg_daily WHERE bucket_1d > '2022-01-15 01:00:00+01' ORDER BY bucket_1d) TO '/tmp/daily.csv' WITH CSV DELIMITER ',' HEADER;"
+psql -U postgres -d smartmeter -c "COPY (SELECT * FROM cagg_daily WHERE bucket_1d > '2021-03-28 01:00:00+01' ORDER BY bucket_1d) TO '/tmp/daily.csv' WITH CSV DELIMITER ',' HEADER;"
+```
+Finally import the edited and processed CSV file `daily.csv` into the `archive` table:
+```
 psql -U postgres -d smartmeter -c "\copy "archive" FROM 'daily.csv' DELIMITER ',' CSV HEADER"
 ```
 
 ## Adjust the start date of the daily aggregate
 
-The aggregate `daily_view` is a union between the `archive` table and the `cagg_daily` table. After populating the `archive` table there is now an overlap between the old and the new data. Hence the start state of the `cagg_daily` table needs to be modified to filter out the overlapping date range. Edit the create views script and insert the new end date of the `archive`:
+The aggregate `daily_view` is a union between the `archive` table and the `cagg_daily` table. After populating the `archive` table there is probably now an overlap between the old and the new data. Hence the start date of `cagg_daily` (= end date of `archive`) needs to be modified to filter out the overlapping date range:
 ```
 $ vim views.sql
 
@@ -184,7 +187,7 @@ SELECT
   rate
 FROM cagg_daily JOIN plan ON cagg_daily.plan_id = plan.id
 --- insert end time of archive
-WHERE bucket_1d > TIMESTAMP WITH TIME ZONE '2022-01-15 01:00:00+01'
+WHERE bucket_1d > TIMESTAMP WITH TIME ZONE '2021-05-01 01:00:00+01'
 GROUP BY bucket_1d, energy_1d, total, price, rate
 ORDER BY time;
 ```
