@@ -120,7 +120,7 @@ If your contract finishes or your plan changes for any reason, you need to updat
 ```
 INSERT INTO plan (id, price, rate) VALUES ('2', '0.2154', '15.99');
 ```
-# Filling the archive table with data
+# Fill the archive table with data
 
 ## Import data from a backup
 
@@ -139,7 +139,7 @@ Copy the data into the `archive` table:
 ```
 psql -U postgres -d smartmeter -c "\COPY "archive" FROM 'archive.csv' DELIMITER ',' CSV HEADER"
 ```
-## Archiving previously collected data
+## Archive previously collected data
 
 When the Smartmeter has gathered some data it will continuously show up in the aggregate tables. This live data is read only and cannot be edited directly. Hence the `archive` table also serves the purpose of permanently storing the aggregated data and making corrections in case the daily data is incomplete due to an offline period of the Smartmeter.
 
@@ -157,7 +157,7 @@ psql -U postgres -d smartmeter -c "COPY (SELECT * FROM cagg_daily WHERE bucket_1
 psql -U postgres -d smartmeter -c "\copy "archive" FROM 'daily.csv' DELIMITER ',' CSV HEADER"
 ```
 
-## Adjusting the start date of the daily aggregate
+## Adjust the start date of the daily aggregate
 
 The aggregate `daily_view` is a union between the `archive` table and the `cagg_daily` table. There is now an overlap between the old data and the new data the `daily_view` table. Hence the start state of the `cagg_daily` needs to be modified to filter out the overlapping date range. Edit the create views script and insert the new end date of the `archive`:
 ```
