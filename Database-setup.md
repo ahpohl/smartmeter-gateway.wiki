@@ -122,12 +122,17 @@ INSERT INTO plan (id, price, rate) VALUES ('2', '0.2154', '15.99');
 ```
 # Edit data in the cagg_daily table
 
-The continuous aggregate table is not editable directly, hence you need to copy the data into the archive table first and edit the data there. Sometimes this becomes necessary when for example the smartmeter daemon is not running for some reason and its missing some days.
+The continuous aggregate table is not editable directly, hence you need to copy the data into the archive table first and edit the data there. Sometimes this becomes necessary when for example the smartmeter daemon is not running for some reason and its missing some days. Copy the data from the `cagg_daily` table from the last date of the `archive` table up to the current date:
 ```
-SELECT * FROM archive ORDER BY bucket_1d DESC LIMIT 5;
-COPY (SELECT * FROM cagg_daily WHERE bucket_1d > '2021-09-01 02:00:00+01' ORDER BY bucket_1d) TO '/tmp/daily.csv' WITH CSV DELIMITER ',' HEADER;
+SELECT * FROM archive ORDER BY bucket_1d DESC LIMIT 1;
+
+       bucket_1d        | sensor_id | plan_id |    energy_1d     |     total     
+------------------------+-----------+---------+------------------+---------------
+ 2022-01-15 01:00:00+01 |         1 |       2 | 6.28441928000029 | 7816.79017053
+
+COPY (SELECT * FROM cagg_daily WHERE bucket_1d > '2022-01-15 01:00:00+01' ORDER BY bucket_1d) TO '/tmp/daily.csv' WITH CSV DELIMITER ',' HEADER;
 ```
-The resulting csv file can be edited with Excel or Libreoffice calc and then imported into the archive table as described in the next section.
+The resulting csv file can be edited with Excel or Libreoffice calc and then imported into the `archive` table as described in the next section.
 
 # Import old data into archive
 
