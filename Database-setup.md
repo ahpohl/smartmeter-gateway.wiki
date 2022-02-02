@@ -159,7 +159,7 @@ psql -U postgres -d smartmeter -c "\copy "archive" FROM 'daily.csv' DELIMITER ',
 
 ## Adjust the start date of the daily aggregate
 
-The aggregate `daily_view` is a union between the `archive` table and the `cagg_daily` table. There is now an overlap between the old data and the new data the `daily_view` table. Hence the start state of the `cagg_daily` needs to be modified to filter out the overlapping date range. Edit the create views script and insert the new end date of the `archive`:
+The aggregate `daily_view` is a union between the `archive` table and the `cagg_daily` table. After populating the `archive` table there is now an overlap between the old and the new data. Hence the start state of the `cagg_daily` table needs to be modified to filter out the overlapping date range. Edit the create views script and insert the new end date of the `archive`:
 ```
 $ vim views.sql
 
