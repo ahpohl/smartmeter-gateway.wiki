@@ -5,8 +5,8 @@ The database setup uses [PostgreSQL](https://www.postgresql.org/) with [Timescal
 * Two continuous aggregates are created which consolidate the one second live data into a daily energy and into 5-min power averages.
 * An archive table allows to insert older data and to make corrections to the daily data, _i.e._ when the Smartmeter was not running 24/7.
 * A materialized view overlays the archive data with the daily table to generate a complete data set. The daily energy bill is calculated from the daily energy consumption. 
-* A second materialized view consolidates the daily data into a monthly summary.
-* pg_cron jobs are created to keep the daily and monthly materialized views up-to-date. Updates are scheduled every 15 minutes.
+* Further materialized views consolidate the daily data into monthly and yearly summaries.
+* pg_cron jobs are created to keep the materialized views up-to-date. Updates are scheduled every 15 minutes.
 
 # Installation
 
