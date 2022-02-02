@@ -160,7 +160,7 @@ Finally import the edited and processed CSV file `daily.csv` into the `archive` 
 psql -U postgres -d smartmeter -c "\copy "archive" FROM 'daily.csv' DELIMITER ',' CSV HEADER"
 ```
 
-## Adjust the start date of the daily aggregate
+## Adjust the start date of cagg_daily
 
 The aggregate `daily_view` is a union between the `archive` table and the `cagg_daily` table. After populating the `archive` table there is probably now an overlap between the old and the new data. Hence the start date of `cagg_daily` (= end date of `archive`) needs to be modified to filter out the overlapping date range:
 ```
