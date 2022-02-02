@@ -124,6 +124,7 @@ INSERT INTO plan (id, price, rate) VALUES ('2', '0.2154', '15.99');
 
 The continuous aggregate table is not editable directly, hence you need to copy the data into the archive table first and edit the data there. Sometimes this becomes necessary when for example the smartmeter daemon is not running for some reason and its missing some days.
 ```
+SELECT * FROM archive ORDER BY bucket_1d DESC LIMIT 5;
 COPY (SELECT * FROM cagg_daily WHERE bucket_1d > '2021-09-01 02:00:00+01' ORDER BY bucket_1d) TO '/tmp/daily.csv' WITH CSV DELIMITER ',' HEADER;
 ```
 The resulting csv file can be edited with Excel or Libreoffice calc and then imported into the archive table as described in the next section.
