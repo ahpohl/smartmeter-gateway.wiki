@@ -120,54 +120,48 @@ If your contract finishes or your plan changes for any reason, you need to updat
 ```
 INSERT INTO plan (id, price, rate) VALUES ('2', '0.2154', '15.99');
 ```
-# Edit data in the cagg_daily table
+# Filling the archive table with data
 
-The continuous aggregate table is not editable directly, hence you need to copy the data into the archive table first and edit the data there. Sometimes this becomes necessary when for example the smartmeter daemon is not running for some reason and its missing some days. Copy the data from the `cagg_daily` table from the last date of the `archive` table up to the current date:
+## Import data from a backup
+
+In case you have older data from a backup you have the possibility to import previous data into the `archive` table. The CSV file needs to have the following format:
 ```
-SELECT * FROM archive ORDER BY bucket_1d DESC LIMIT 1;
-
-       bucket_1d        | sensor_id | plan_id |    energy_1d     |     total     
-------------------------+-----------+---------+------------------+---------------
- 2022-01-15 01:00:00+01 |         1 |       2 | 6.28441928000029 | 7816.79017053
-
-COPY (SELECT * FROM cagg_daily WHERE bucket_1d > '2022-01-15 01:00:00+01' ORDER BY bucket_1d) TO '/tmp/daily.csv' WITH CSV DELIMITER ',' HEADER;
-```
-The resulting csv file can be edited with Excel or Libreoffice calc and then imported into the `archive` table as described in the next section.
-
-# Import old data into archive
-
-It is not possible to insert or edit the data directly in the tables cagg_daily or daily_view as they are constantly recreated and updated in the background. Hence, in case there is a mistake in the daily energy values (_i.e._ the Smartmeter was not running 24/7) or you have older data from a previous setup you want to import, the scripts have created an archive table for this purpose. The archive table can be edited and updated as you wish. For the import to work, the data needs to written into a csv file with following columns:
-```
-$ nano archive.csv
+$ cat archive.csv
 
 bucket_1d,sensor_id,plan_id,energy_1d,total
 2021-03-25T00:00:00Z,1,2,10.271127,4805.073300
 2021-03-26T00:00:00Z,1,2,8.165218,4815.344427
 2021-03-27T00:00:00Z,1,2,8.835051,4823.509645
 2021-03-28T00:00:00Z,1,2,8.583229,4832.344696
-2021-03-29T00:00:00Z,1,2,10.330249,4840.927925
-2021-03-30T00:00:00Z,1,2,8.500888,4851.258174
-2021-03-31T00:00:00Z,1,2,7.259313,4859.759062
+...
 ```
-The csv file is copied into the table:
+Copy the data into the `archive` table:
 ```
-psql -U postgres -d smartmeter -c "\copy "archive" FROM 'archive.csv' DELIMITER ',' CSV HEADER"
+psql -U postgres -d smartmeter -c "\COPY "archive" FROM 'archive.csv' DELIMITER ',' CSV HEADER"
 ```
-In case you want to make corrections or updates to already collected daily energy data, you first need to copy the data from the cagg_daily table into the archive table (adjust the date range accordingly):
-```
-psql -U postgres -d smartmeter
+## Archiving previously collected data
 
-smartmeter=# INSERT INTO archive (bucket_1d,sensor_id,plan_id,energy_1d,total)
-(SELECT bucket_1d,sensor_id,plan_id,energy_1d,total FROM cagg_daily 
-WHERE bucket_1d BETWEEN '2021-05-13 01:00:00+01' AND '2021-05-19 01:00:00+01');
+When the Smartmeter has gathered some data it will continuously show up in the aggregate tables. This live data is read only and cannot be edited directly. Hence the `archive` table also serves the purpose of permanently storing the aggregated data and making corrections in case the daily data is incomplete due to an offline period of the Smartmeter.
+
+The data in the `cagg_daily` table which you want to edit needs to be copied into a temporary CSV file. For this to work you need to know the last day of the already processed archive data:
 ```
-Now there is probably an overlap between the data range in the archive and the data in the cagg_daily table. Therefore the daily view needs to be modified to filter the overlapping data:
+SELECT * FROM archive ORDER BY bucket_1d DESC LIMIT 1;
+
+       bucket_1d        | sensor_id | plan_id |    energy_1d     |     total     
+------------------------+-----------+---------+------------------+---------------
+ 2022-01-15 01:00:00+01 |         1 |       2 | 6.28441928000029 | 7816.79017053
 ```
-$ cp /usr/share/smartmeter/postgres/views.sql ~/
+Then you export the unprocessed data from the `cagg_daily` table and import the edited and processed CSV file `daily.csv` into the `archive` table:
 ```
-Edit the script and insert the end date of the archive:
+psql -U postgres -d smartmeter -c "COPY (SELECT * FROM cagg_daily WHERE bucket_1d > '2022-01-15 01:00:00+01' ORDER BY bucket_1d) TO '/tmp/daily.csv' WITH CSV DELIMITER ',' HEADER;"
+psql -U postgres -d smartmeter -c "\copy "archive" FROM 'daily.csv' DELIMITER ',' CSV HEADER"
 ```
-$ nano views.sql
+
+## Adjusting the start date of the daily aggregate
+
+The aggregate `daily_view` is a union between the `archive` table and the `cagg_daily` table. There is now an overlap between the old data and the new data the `daily_view` table. Hence the start state of the `cagg_daily` needs to be modified to filter out the overlapping date range. Edit the create views script and insert the new end date of the `archive`:
+```
+$ vim views.sql
 
 CREATE MATERIALIZED VIEW daily_view
 AS
@@ -190,11 +184,11 @@ SELECT
   rate
 FROM cagg_daily JOIN plan ON cagg_daily.plan_id = plan.id
 --- insert end time of archive
-WHERE bucket_1d > TIMESTAMP WITH TIME ZONE '2021-05-19 01:00:00+01'
+WHERE bucket_1d > TIMESTAMP WITH TIME ZONE '2022-01-15 01:00:00+01'
 GROUP BY bucket_1d, energy_1d, total, price, rate
 ORDER BY time;
 ```
-Recreate the materialized views:
+Now recreate the materialized views:
 ```
 psql -U postgres -d smartmeter < views.sql
 ```
