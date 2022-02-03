@@ -153,11 +153,11 @@ SELECT * FROM archive ORDER BY bucket_1d DESC LIMIT 1;
 ```
 Then you export the unprocessed data from the `cagg_daily` table:
 ```
-psql -U postgres -d smartmeter -c "COPY (SELECT * FROM cagg_daily WHERE bucket_1d > '2021-03-28 01:00:00+01' ORDER BY bucket_1d) TO '/tmp/daily.csv' WITH CSV DELIMITER ',' HEADER;"
+COPY (SELECT * FROM cagg_daily WHERE bucket_1d > '2021-03-28 01:00:00+01' ORDER BY bucket_1d) TO '/tmp/daily.csv' WITH CSV DELIMITER ',' HEADER;
 ```
 Finally import the edited and processed CSV file `daily.csv` into the `archive` table:
 ```
-psql -U postgres -d smartmeter -c "\copy "archive" FROM 'daily.csv' DELIMITER ',' CSV HEADER"
+\copy "archive" FROM 'daily.csv' DELIMITER ',' CSV HEADER;
 ```
 
 ## Adjust the start date of cagg_daily
