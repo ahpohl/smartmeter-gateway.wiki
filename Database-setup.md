@@ -220,7 +220,7 @@ $ psql -X -U postgres -d smartmeter -c "ALTER EXTENSION timescaledb UPDATE;"
 
 # PostgreSQL major version upgrade
 
-A major version upgrade for example 13.x to 14.x breaks database compatibility and requires manual intervention. The Arch Linux wiki has some good documentation how this can be achieved.
+A major version upgrade for example 13.x to 14.x breaks database compatibility and requires manual intervention. The Arch Linux wiki has some good documentation how this can be achieved. See [https://wiki.archlinux.org/index.php/PostgreSQL#Upgrading_PostgreSQL]()
 
 # Backup and restore
 
