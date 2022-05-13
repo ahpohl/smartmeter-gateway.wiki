@@ -218,6 +218,10 @@ Once in a while the TimescaleDB maintainer release a new package and the Smartme
 $ psql -X -U postgres -d smartmeter -c "ALTER EXTENSION timescaledb UPDATE;"
 ```
 
+# PostgreSQL major version upgrade
+
+A major version upgrade for example 13.x to 14.x breaks database compatibility and requires manual intervention. The Arch Linux wiki has some good documentation how this can be achieved.
+
 # Backup and restore
 
 In this section I will cover my database backup strategy and how to recover from a complete data loss using the point-in-time recovery. The postgres data directory gets copied once a week to a remote folder on my NAS server while the server is offline for a short time. This is equivalent to a PostgreSQL base backup taken with the `pg_basebackup` utility. For the very recent data I use continuous write-ahead-log (WAL) archiving which allows for point-in-time recovery. The WAL log records every change made to the database files and is replayed since the last checkpoint. For details how this works see the PostgreSQL [documentation](https://www.postgresql.org/docs/14/continuous-archiving.html).
