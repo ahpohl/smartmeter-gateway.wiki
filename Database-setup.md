@@ -1,7 +1,7 @@
 # Overview
 
 The database setup uses [PostgreSQL](https://www.postgresql.org/) with [TimescaleDB](https://www.timescale.com/) and [pg_cron](https://github.com/citusdata/pg_cron) extensions. TimescaleDB was chosen as the time series backend because of the excellent [documentation](https://docs.timescale.com/timescaledb/latest/), its low memory requirements and SQL query language support. In summary the following tables are created:
-* A live table is created and filled every second with raw data from the Smartmeter. A retention policy is setup to delete live data which is older than 7 days to keep space requirements small.
+* A live table is created and filled every second with raw data from the Smartmeter. A retention policy is setup to delete live data which is older than 15 days to keep space requirements small.
 * Two continuous aggregates are created which consolidate the one second live data into a daily energy and into 5-min power averages.
 * An archive table allows to insert older data and to make corrections to the daily data, _i.e._ when the Smartmeter was not running 24/7.
 * A materialized view overlays the archive data with the daily table to generate a complete data set. The daily energy bill is calculated from the daily energy consumption. 
@@ -24,15 +24,15 @@ Install pg_cron package:
 ```
 $ git clone https://aur.archlinux.org/pg_cron.git
 ```
-Edit the PKGBUILD to bump the version from 1.2.0 to 1.3.1 (until the maintainer uploads an updated PKGBUILD):
+Edit the PKGBUILD to bump the version from 1.2.0 to 1.5.1 (until the maintainer uploads an updated PKGBUILD):
 ```
-pkgver=1.3.1
-sha512sums=('e9758e1c3dfa12be05a9a24060d46a90299a821e0067690f07ea3356faade5fb3c157259aa553bbdb0fdb5582baedc8e51fb119ea0e78a5c88fb8bd3e6d047a6')
+pkgver=1.5.1
+sha512sums=('f87fffad0ab603baa76c11c9e3c2d76407aea677d952a78f538cdaccd7b7ebea0789ee59bc9a26d7357548f13c2ffa1be053d5c46f621068e6f1015282fe9fe2')
 ```
 Build and install the package:
 ```
 $ makepkg -Cfs
-$ sudo pacman -U pg_cron-1.3.1-1-aarch64.pkg.tar.xz
+$ sudo pacman -U pg_cron-1.5.1-1-aarch64.pkg.tar.xz
 ```
 
 # Database setup
@@ -234,7 +234,77 @@ CALL public.refresh_continuous_aggregate('public.cagg_daily_new', CAST('2023-02-
 
 # PostgreSQL major version upgrade
 
-A major version upgrade for example 13.x to 14.x breaks database compatibility and requires manual intervention. The Arch Linux wiki has some good documentation how this can be achieved. See [https://wiki.archlinux.org/index.php/PostgreSQL#Upgrading_PostgreSQL]()
+In case you have already updated the `postgresql` package through your package manager, the postgres server won't start anymore and you might get the following message:
+
+```
+An old version of the database format was found.
+See https://wiki.archlinux.org/index.php/PostgreSQL#Upgrading_PostgreSQL
+```
+
+The PostgreSQL data format is incompatible between major versions (i.e. between 14.x and 15.x) and a manual upgrade needs to be performed. Hence I suggest to pin the PostgreSQL packages in `pacman.conf` so that the upgrade won't happen unintentionally without prior confirmation:
+
+```
+IgnorePkg   = postgresql postgresql-libs timescaledb pg_cron
+```
+
+To start the upgrade procedure, stop the old cluster (in case it is still running) and backup the current cluster data directory to a safe place:
+```
+# cd /var/lib/postgres
+# sudo -u postgres scp -rp data/* postgres@odroid.fritz.box:/var/lib/postgres/data/
+```
+
+Then move the old cluster to a different directory:
+```
+# mv data olddata
+```
+
+Save the currently installed `pg_cron` library as it will be needed to start the old cluster:
+```
+# cp /usr/lib/postgresql/pg_cron.so /tmp
+```
+
+Now upgrade the PostgreSQL packages 
+```
+$ yaourt -Sy postgresql timescaledb postgresql-old-upgrade timescaledb-old-upgrade
+```
+Copy the previously saved `pg_cron` library to the old `postgres` installation folder:
+```
+# cp /root/pg_cron.so /opt/pgsql-14/lib/
+```
+
+Disable the archive mode in `postgresql.conf` and start the old cluster. Then upgrade all extensions to the latest version:
+```
+sudo -u postgres /opt/pgsql-14/bin/pg_ctl start -D /var/lib/postgres/olddata
+psql -X -U postgres -h localhost -d smartmeter -c "ALTER EXTENSION timescaledb UPDATE;"
+```
+
+When there were no errors, stop the old cluster, create a new cluster data directory and a temporary folder:
+```
+# sudo -u postgres /opt/pgsql-14/bin/pg_ctl stop -D /var/lib/postgres/olddata
+# mkdir /var/lib/postgres/data /var/lib/postgres/tmp
+# chown postgres:postgres /var/lib/postgres/data /var/lib/postgres/tmp
+# chmod 0700 /var/lib/postgres/data /var/lib/postgres/tmp
+```
+
+Initialize the new cluster using the same initdb arguments that were used for the old cluster:
+
+```
+# su - postgres -c "initdb --locale en_US.UTF-8 -D '/var/lib/postgres/data'"
+```
+
+Adjust the configuration files of new cluster (e.g. copy `pg_hba.conf` and `postgresql.conf`) to match the old cluster and enable the `timescaledb` and `pg_cron` extensions. Then perform the upgrade of the old cluster:
+
+```
+cd /var/lib/postgres/tmp
+# sudo -u postgres pg_upgrade -r -b /opt/pgsql-14/bin -B /usr/bin -d /var/lib/postgres/olddata -D /var/lib/postgres/data
+```
+
+Wait until the process completes and start the new database. Optionally vacuum the tables:
+
+```
+# systemctl start postgresql
+# sudo -u postgres /usr/bin/vacuumdb --all --analyze-in-stages
+```
 
 # Backup and restore
 
