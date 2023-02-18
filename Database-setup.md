@@ -234,14 +234,14 @@ CALL public.refresh_continuous_aggregate('public.cagg_daily_new', CAST('2023-02-
 
 # PostgreSQL major version upgrade
 
-In case you have already updated the `postgresql` package through your package manager, the postgres server won't start anymore and you might get the following message:
+In case you have already upgraded the `postgresql` package through your package manager, the PostgreSQL server won't start anymore and you might get the following message:
 
 ```
 An old version of the database format was found.
 See https://wiki.archlinux.org/index.php/PostgreSQL#Upgrading_PostgreSQL
 ```
 
-The PostgreSQL data format is incompatible between major versions (i.e. between 14.x and 15.x) and a manual upgrade needs to be performed. Hence I suggest to pin the PostgreSQL packages in `pacman.conf` so that the upgrade won't happen unintentionally without prior confirmation:
+The PostgreSQL data format is incompatible between major versions (*i.e.* between 14.x and 15.x) and a manual upgrade needs to be performed. Hence I suggest to pin the PostgreSQL packages in `pacman.conf` so that the upgrade won't happen unintentionally without prior confirmation:
 
 ```
 IgnorePkg   = postgresql postgresql-libs timescaledb pg_cron
@@ -260,17 +260,26 @@ Then move the old cluster to a different directory and save the currently instal
 # cp /usr/lib/postgresql/pg_cron.so /tmp
 ```
 
-Now upgrade the PostgreSQL packages and copy the previously saved `pg_cron` library to the library folder of the 'old-upgrade' cluster:
+Now upgrade the PostgreSQL packages and copy the previously saved `pg_cron` library to the library folder of the 'old-upgrade' 14.x cluster:
 ```
-# pacman -Sy postgresql timescaledb postgresql-old-upgrade timescaledb-old-upgrade
-# cp /root/pg_cron.so /opt/pgsql-14/lib/
+# pacman -Sy postgresql postgresql-libs timescaledb postgresql-old-upgrade timescaledb-old-upgrade
+# cp /tmp/pg_cron.so /opt/pgsql-14/lib/
+```
+
+Recompile the `pg_cron` extension for the new PostgreSQL 15.x version:
+```
+$ cd /home/alarm/aur/pg_cron
+$ makepkg -Cfs
+$ sudo pacman -U pg_cron-1.5.1-1-aarch64.pkg.tar.xz
 ```
 
 Disable the archive mode in `postgresql.conf`, create a temporary runtime directory and start the old cluster. Then upgrade the extensions in *all* databases to the latest version:
 ```
 archive_mode = off
+
 # mkdir /run/postgresql
 # chown postgres:postgres /run/postgresql
+# cd /var/lib/postgres
 # sudo -u postgres /opt/pgsql-14/bin/pg_ctl start -D /var/lib/postgres/olddata
 # psql -X -U postgres -h localhost -d smartmeter -c "ALTER EXTENSION timescaledb UPDATE;"
 ```
@@ -295,10 +304,11 @@ Adjust the configuration files of new cluster (i.e. copy `pg_hba.conf` and `post
 # sudo -u postgres pg_upgrade -r -b /opt/pgsql-14/bin -B /usr/bin -d /var/lib/postgres/olddata -D /var/lib/postgres/data
 ```
 
-Wait until the process completes and start the new database. Optionally vacuum the tables:
+Wait until the process completes and start the new database. Optionally vacuum the tables and delete the old cluster's data files:
 ```
 # systemctl start postgresql
 # sudo -u postgres /usr/bin/vacuumdb --all --analyze-in-stages
+# sh ./delete_old_cluster.sh
 ```
 
 # Backup and restore
