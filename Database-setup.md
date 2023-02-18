@@ -266,9 +266,11 @@ Now upgrade the PostgreSQL packages and copy the previously saved `pg_cron` libr
 # cp /root/pg_cron.so /opt/pgsql-14/lib/
 ```
 
-Disable the archive mode in `postgresql.conf` and start the old cluster. Then upgrade the extensions in *all* databases to the latest version:
+Disable the archive mode in `postgresql.conf`, create a temporary runtime directory and start the old cluster. Then upgrade the extensions in *all* databases to the latest version:
 ```
 archive_mode = off
+# mkdir /run/postgresql
+# chown postgres:postgres /run/postgresql
 # sudo -u postgres /opt/pgsql-14/bin/pg_ctl start -D /var/lib/postgres/olddata
 # psql -X -U postgres -h localhost -d smartmeter -c "ALTER EXTENSION timescaledb UPDATE;"
 ```
