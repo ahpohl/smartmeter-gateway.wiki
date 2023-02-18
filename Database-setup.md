@@ -218,6 +218,20 @@ Once in a while the TimescaleDB maintainer release a new package and the Smartme
 $ psql -X -U postgres -d smartmeter -c "ALTER EXTENSION timescaledb UPDATE;"
 ```
 
+You might see a warning about the old format and PostgreSQL version 15:
+```
+WARNING:  Continuous Aggregate: public.cagg_daily with old format will not be supported with PG15. You should upgrade to the new format
+```
+In TimescaleDB 2.7 and above, continuous aggregates use a [new format](https://docs.timescale.com/timescaledb/latest/how-to-guides/continuous-aggregates/migrate/) that improves performance and makes them compatible with more SQL queries. If the tables were created with TimescaleDB version older than 2.7, then the table format needs upgrading. There is an upgrade script you can call. The `true` parameter means you perform the upgrade in place and keep the old aggregate in `cagg_daily_old`:
+```
+CALL cagg_migrate('cagg_daily', true, true);
+```
+
+Then refresh the aggregate using the command given by the update script:
+```
+CALL public.refresh_continuous_aggregate('public.cagg_daily_new', CAST('2023-02-15 00:00:00' AS timestamp with time zone), NULL);
+```
+
 # PostgreSQL major version upgrade
 
 A major version upgrade for example 13.x to 14.x breaks database compatibility and requires manual intervention. The Arch Linux wiki has some good documentation how this can be achieved. See [https://wiki.archlinux.org/index.php/PostgreSQL#Upgrading_PostgreSQL]()
@@ -229,27 +243,13 @@ In this section I will cover my database backup strategy and how to recover from
 Enable automatic WAL archiving in `postgresql.conf`:
 ```
 archive_mode = on
-archive_command = '/usr/local/bin/postgres-archive.sh %p %f'
+archive_command = 'scp -q -p %p postgres@odroid.fritz.box:/home/wal/%f'
 wal_buffers = 16MB
 ```
 
-The `postgres-archive.sh` script copies the WAL log files to the remote folder using the rsync protocol:
+WAL log files which are older than 15 days are automatically deleted from the remote folder on the NAS. The log files, which take about 5 GB space in total, are pruned daily using the following command:
 ```
-#!/bin/bash
-
-RSYNC_PASSWORD="YOUR SECRET PASSWORD"
-export RSYNC_PASSWORD
-PGDATA="/var/lib/postgres/data"
-WALPATH=$1
-WALFILE=$2
-
-rsync -aq --ignore-existing $PGDATA/$WALPATH admin@syno.fritz.box::NetBackup/wal/$WALFILE
-exit $?
-```
-
-WAL log files which are older than 30 days are automatically deleted from the remote folder on the NAS. The log files, which take about 5 GB space in total, are pruned daily using the following command:
-```
-find /volume1/NetBackup/wal -mtime +30 -delete
+find /home/wal -mtime +15 -delete
 ```
 
 To restore the data from the remote folder, we need to copy the `PGDATA` folder back to the database server, delete previous WAL files and create a special file which triggers the WAL logfile replay:
@@ -262,21 +262,7 @@ touch recovery.signal
 Next we need to enable the replay of the WAL log files. Most importantly archival mode must be disabled on the server to prevent overwriting the WAL backup files on the remote folder. In `postgresql.conf`:
 ```
 archive_mode = off
-restore_command = '/usr/local/bin/postgres-restore.sh %p %f'
-```
-
-The `postgres-restore.sh` script is very similar to the `postgres-archive.sh` script, except source and destination directories are swapped:
-```
-#!/bin/bash
-
-RSYNC_PASSWORD="YOUR SECRET PASSWORD"
-export RSYNC_PASSWORD
-PGDATA="/var/lib/postgres/data"
-WALPATH=$1
-WALFILE=$2
-
-rsync -aq --ignore-existing admin@syno.fritz.box::NetBackup/wal/$WALFILE $PGDATA/$WALPATH
-exit $?
+restore_command = 'scp -q -p postgres@odroid.fritz.box:/home/wal/%f %p'
 ```
 
 When  the postgresql server is started, it begins to replay the write ahead logs between the time of the base backup and the WAL files available on the remote folder. Verify that the process completed successfully:
