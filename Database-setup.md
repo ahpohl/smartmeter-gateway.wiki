@@ -112,7 +112,7 @@ UPDATE sensors SET
   device_id = '1EBZ0100507409'
 WHERE "id" = '1';
 ``` 
-The default electricity tafiff set in the Smartmeter configuration file most likely needs to be updated as well to match your actual plan:
+The default electricity tariff set in the Smartmeter configuration file most likely needs to be updated as well to match your actual plan:
 ```
 UPDATE plan SET price = '0.2426', rate = '14.66' WHERE id = '1';
 ```
@@ -249,58 +249,51 @@ IgnorePkg   = postgresql postgresql-libs timescaledb pg_cron
 
 To start the upgrade procedure, stop the old cluster (in case it is still running) and backup the current cluster data directory to a safe place:
 ```
+# systemctl stop postgresql
 # cd /var/lib/postgres
 # sudo -u postgres scp -rp data/* postgres@odroid.fritz.box:/var/lib/postgres/data/
 ```
 
-Then move the old cluster to a different directory:
+Then move the old cluster to a different directory and save the currently installed `pg_cron` library as it will be needed to later start the old cluster:
 ```
 # mv data olddata
-```
-
-Save the currently installed `pg_cron` library as it will be needed to start the old cluster:
-```
 # cp /usr/lib/postgresql/pg_cron.so /tmp
 ```
 
-Now upgrade the PostgreSQL packages 
+Now upgrade the PostgreSQL packages and copy the previously saved `pg_cron` library to the library folder of the 'old-upgrade' cluster:
 ```
-$ yaourt -Sy postgresql timescaledb postgresql-old-upgrade timescaledb-old-upgrade
-```
-Copy the previously saved `pg_cron` library to the old `postgres` installation folder:
-```
+# pacman -Sy postgresql timescaledb postgresql-old-upgrade timescaledb-old-upgrade
 # cp /root/pg_cron.so /opt/pgsql-14/lib/
 ```
 
-Disable the archive mode in `postgresql.conf` and start the old cluster. Then upgrade all extensions to the latest version:
+Disable the archive mode in `postgresql.conf` and start the old cluster. Then upgrade the extensions in *all* databases to the latest version:
 ```
-sudo -u postgres /opt/pgsql-14/bin/pg_ctl start -D /var/lib/postgres/olddata
-psql -X -U postgres -h localhost -d smartmeter -c "ALTER EXTENSION timescaledb UPDATE;"
+archive_mode = off
+# sudo -u postgres /opt/pgsql-14/bin/pg_ctl start -D /var/lib/postgres/olddata
+# psql -X -U postgres -h localhost -d smartmeter -c "ALTER EXTENSION timescaledb UPDATE;"
 ```
 
-When there were no errors, stop the old cluster, create a new cluster data directory and a temporary folder:
+Create a new cluster data directory and a temporary folder:
 ```
-# sudo -u postgres /opt/pgsql-14/bin/pg_ctl stop -D /var/lib/postgres/olddata
 # mkdir /var/lib/postgres/data /var/lib/postgres/tmp
 # chown postgres:postgres /var/lib/postgres/data /var/lib/postgres/tmp
 # chmod 0700 /var/lib/postgres/data /var/lib/postgres/tmp
 ```
 
-Initialize the new cluster using the same initdb arguments that were used for the old cluster:
-
+Now stop the old cluster and initialize the new cluster using the same initdb arguments that were used to create the old cluster:
 ```
-# su - postgres -c "initdb --locale en_US.UTF-8 -D '/var/lib/postgres/data'"
+# sudo -u postgres /opt/pgsql-14/bin/pg_ctl stop -D /var/lib/postgres/olddata
+# sudo -u postgres initdb --locale en_US.UTF-8 -D '/var/lib/postgres/data'
 ```
 
-Adjust the configuration files of new cluster (e.g. copy `pg_hba.conf` and `postgresql.conf`) to match the old cluster and enable the `timescaledb` and `pg_cron` extensions. Then perform the upgrade of the old cluster:
-
+Adjust the configuration files of new cluster (i.e. copy `pg_hba.conf` and `postgresql.conf` from `olddata` to `data`) to match the old cluster and enable the `timescaledb` and `pg_cron` extensions. Then perform the upgrade of the old cluster:
 ```
-cd /var/lib/postgres/tmp
+# cp -a olddata/pg_hba.conf olddata/postgresql.conf data/
+# cd /var/lib/postgres/tmp
 # sudo -u postgres pg_upgrade -r -b /opt/pgsql-14/bin -B /usr/bin -d /var/lib/postgres/olddata -D /var/lib/postgres/data
 ```
 
 Wait until the process completes and start the new database. Optionally vacuum the tables:
-
 ```
 # systemctl start postgresql
 # sudo -u postgres /usr/bin/vacuumdb --all --analyze-in-stages
