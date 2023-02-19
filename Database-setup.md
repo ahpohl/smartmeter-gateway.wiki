@@ -318,7 +318,7 @@ In this section I will cover my database backup strategy and how to recover from
 Enable automatic WAL archiving in `postgresql.conf`:
 ```
 archive_mode = on
-archive_command = 'scp -q -p %p postgres@odroid.fritz.box:/home/wal/%f'
+archive_command = 'rsync -aq --ignore-existing %p postgres@odroid.fritz.box:/home/wal/%f'
 wal_buffers = 16MB
 ```
 
@@ -337,7 +337,7 @@ touch recovery.signal
 Next we need to enable the replay of the WAL log files. Most importantly archival mode must be disabled on the server to prevent overwriting the WAL backup files on the remote folder. In `postgresql.conf`:
 ```
 archive_mode = off
-restore_command = 'scp -q -p postgres@odroid.fritz.box:/home/wal/%f %p'
+restore_command = 'rsync -aq --ignore-existing postgres@odroid.fritz.box:/home/wal/%f %p'
 ```
 
 When  the postgresql server is started, it begins to replay the write ahead logs between the time of the base backup and the WAL files available on the remote folder. Verify that the process completed successfully:
