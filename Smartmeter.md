@@ -2,9 +2,10 @@
 
 In Feb 2020 my analogue ferraris energy counter was replaced with a [smartmeter](https://www.ebzgmbh.de/), which has an IR sender diode at the top and sends consumption data every second.
 
-![Smartmeter](resources/ebz/eBZ_DD3_image_small.png)
+![Elektronischer Basiszähler DD3](resources/ebz/eBZ_DD3_image_small.png)
 
 There are two versions of the meter, the OD-types and the SM-types. According to the [manual](resources/ebz/ebz_manual.pdf), the OD-type which happens to be installed at my site, uses the following communication parameters: 9600 Baud, 7 data bits, even parity and 1 stop bit. The datagram looks like this:
+
 ```
 $ picocom -b 9600 -d 7 -y e /dev/ttyUSB0
 
@@ -24,17 +25,21 @@ $ picocom -b 9600 -d 7 -y e /dev/ttyUSB0
 0-0:96.8.0*255(00104443)           # sensor lifetime in secs, 0x
 !                                  # '!' end marker
 ```
+
 # Installation
 
 The Smartmeter daemon can be installed from source or through the Arch Linux package manager (no .deb package yet). 
 
 From source:
+
 ```
 git clone https://github.com/ahpohl/smartmeter.git
 make
 sudo make install
 ```
+
 Arch Linux package:
+
 ```
 yaourt -S smartmeter
 ```
@@ -42,6 +47,7 @@ yaourt -S smartmeter
 # Configuration
 
 The Smartmeter daemon is configured with a configuration file `/etc/smartmeter.conf`. At least the serial device of the IR dongle, the MQTT hostname, port and topic to publish to needs to be set. Optionally the daemon supports MQTT password authentication and TLS connection encryption (but no client certificates yet). I recommend enabling at least password authentication. TLS is probably not needed if the Smartmeter and the MQTT broker are located on the same internal network and not sending over the internet. The electricity tariff usually consists of two components, a price per kWh and a monthly (yearly) charge. Setting the price plan here enables automatic bill calculations later on.
+
 ```
 $ nano /etc/smartmeter.conf
 
@@ -77,6 +83,7 @@ plan_price_kwh 0.2426
 # Startup
 
 If the daemon is installed from source, I recommend running the daemon under a dedicated user `smartmeter` and enable some of the systemd `Protect*` sandboxing features. The Arch Linux package creates the user for you and contains a systemd service unit:
+
 ```
 $ systemctl enable smartmeter.service
 $ systemctl start smartmeter.service
