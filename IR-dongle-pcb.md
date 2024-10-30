@@ -14,7 +14,7 @@ The final board layout looks like this:
 
 ![IR dongle schematic](resources/ir-dongle/board-layout.png)
 
-Bill of materials with order numbers from [Reichelt Electronik](https://www.reichelt.de/) required to build the circuit:
+Bill of materials with order numbers from [Reichelt Elektronik](https://www.reichelt.de/) required to build the circuit:
 
 | Quantity | Type | Value | Package | Order No. |  
 | --- | --- | --- | --- | --- |
