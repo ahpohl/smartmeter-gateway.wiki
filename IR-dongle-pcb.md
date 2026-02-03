@@ -43,7 +43,7 @@ Bill of materials with order numbers from [Reichelt Elektronik](https://www.reic
 
 # PCB process
 
-The [CAM output](https://github.com/ahpohl/smartmeter-gateway/blob/sm-legacy/resources/ir-dongle/CAMOutputs.zip) from the EAGLE CAM processor was loaded into [Gerbv](https://sourceforge.net/projects/gerbv/). Gerbv allows to overlay different CAM layers making up the final layer mask. Specifically, you need to overlay the profile, drill and bottom copper layers and choose black, white and black colors, respectively. Make sure to disable the "Show cross on drill holes" option in the View menu. The layer mask was printed onto [transparent paper](https://www.amazon.de/Hahnem%C3%BChle-10622701-Transparentpapierbl%C3%B6cke-Skizzenpapierbl%C3%B6cke-transparentBlock/dp/B000PVFG7Q).
+The [CAM output](resources/ir-dongle/CAMOutputs.zip) from the EAGLE CAM processor was loaded into [Gerbv](https://sourceforge.net/projects/gerbv/). Gerbv allows to overlay different CAM layers making up the final layer mask. Specifically, you need to overlay the profile, drill and bottom copper layers and choose black, white and black colors, respectively. Make sure to disable the "Show cross on drill holes" option in the View menu. The layer mask was printed onto [transparent paper](https://www.amazon.de/Hahnem%C3%BChle-10622701-Transparentpapierbl%C3%B6cke-Skizzenpapierbl%C3%B6cke-transparentBlock/dp/B000PVFG7Q).
 
 ![Gerbv layers](resources/ir-dongle/gerbv_layers.png)
 
