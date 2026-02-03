@@ -6,7 +6,7 @@ Initially I have built a [circuit on a breadboard](Arduino-breadboard) with a ph
 
 # Schematic and board layout
 
-I designed the circuit and board using the popular [EAGLE sofware](https://www.autodesk.com/products/eagle/free-download) from Autodesk. The IR signal from the energy meter is received with an Osram SFH309 phototransistor and converted to digital TTL level using a LM324 operation amplifier. The op amp circuit is working as a voltage comparator giving non-inverting Schmitt trigger output. The TX signal is connected to the FT232RL, which transmits the signal to the USB host. Initially I used the [MCP2221](https://www.microchip.com/wwwproducts/en/MCP2221) I2C/UART USB bridge from Microchip (in DIP package) until I found out that it doesn't support the 7-bit data mode required by the OD-type Smartmeter.
+I designed the [circuit](resources/ir-dongle/IR_sensor.sch) and [board](resources/ir-dongle/IR_sensor.brd) using the popular [EAGLE sofware](https://www.autodesk.com/products/eagle/free-download) from Autodesk. The IR signal from the energy meter is received with an Osram SFH309 phototransistor and converted to digital TTL level using a LM324 operation amplifier. The op amp circuit is working as a voltage comparator giving non-inverting Schmitt trigger output. The TX signal is connected to the FT232RL, which transmits the signal to the USB host. Initially I used the [MCP2221](https://www.microchip.com/wwwproducts/en/MCP2221) I2C/UART USB bridge from Microchip (in DIP package) until I found out that it doesn't support the 7-bit data mode required by the OD-type Smartmeter.
 
 ![IR dongle schematic](resources/ir-dongle/schematic.png)
 
