@@ -50,7 +50,7 @@ The [CAM output](resources/ir-dongle/CAMOutputs.zip) from the EAGLE CAM processo
 Further Instructions for processing the PCB can be found [here](resources/ir-dongle/pos_basis_anleitung_d.pdf). To make the PCB, the following steps were done: 
 * The printed layer mask was laid flat onto the glass of a [ProMa UV Belichter 1](https://www.reichelt.de/uv-belichtungsgeraet-nutzflaeche-160x250mm-uv-belichter-1-p22190.html?&trstct=pos_1&nbc=1) with the printed side pointing towards the PCB
 * The [positive photo PCB](https://www.reichelt.de/fotoplatine-einseitig-160x100mm-1-5mm-35--bel-160x100-1-p33767.html?&nbc=1) (160x100mm) was exposed to UV light for 45 seconds.
-* The exposed PCB was developed using NaOH solution for 2:30 minutes followed by etching in NaPS solution for about 30 min.
+* The exposed PCB was developed using NaOH solution for 2:30 minutes followed by etching in [NaPS](https://www.reichelt.de/de/de/shop/produkt/_etzmittel_natriumpersulfat_600_g_-23424) solution for about 30 min.
 
 After cutting, sanding and drilling (with a battery powered screwdriver) the components were soldered onto the PCB. A good tutorial for soldering the FT232RL SMD chip I found on [youtube](https://youtu.be/-l5D2em4PBI). The SMD pads were thoroughly cleaned with [isopropyl alcohol](https://hoefer-shop.de/technische-chemikalien/isopropanol/1-liter) and pre-tinned before soldering as shown in the video. The dimensions for the case holes and cutouts are given in the Smartmeter [manual](resources/ebz/ebz_manual.pdf).
 
