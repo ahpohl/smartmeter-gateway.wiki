@@ -85,19 +85,12 @@ journalctl _TRANSPORT=kernel --since "-7d" | grep 'disabled by hub'
 
 In my case it happened 5 to 13 times a day, only in the morning and evening, and always at the same second within a 10-minute slot (e.g. `06:53:07`, `07:23:07`). Timestamps on such a fixed grid point to a load that is switched on a timer.
 
-**Cause:** The source was the domestic hot water circulation pump of the heat pump. It runs in interval mode `6x3min` (3 minutes on, every 10 minutes, within the time program), switched by a relay in the heat pump controller. I recorded the pump state from EMS-ESP (`dhw.circ`) and compared it with the disconnects: 114 of 130 disconnects happened exactly when the relay switched the pump **off**. Switching off a motor produces a fast burst of spikes on the house wiring. It coupled into the 5 m USB cable, which runs next to the main supply cable into the electrical cabinet.
+**Cause:** The source was the domestic hot water circulation pump of the heat pump. It runs in interval mode `6x3min` (3 minutes on, every 10 minutes, within the time program), switched by a relay in the heat pump controller. Switching off a motor produces a fast burst of spikes on the house wiring. It coupled into the 5 m USB cable, which runs next to the main supply cable into the electrical cabinet.
 
-The original schematic made the dongle more sensitive: the shield of the USB socket was connected through C3 (10 nF) to **VCC** and through R3 (2 MΩ) to GND. Interference picked up by the cable shield was fed straight into the 5 V supply of the FT232RL. This is fixed in the current schematic: the shield is connected directly to GND, R3 is gone, and C3 stays as an additional 10 nF capacitor between VCC and GND. On an existing board, desolder R3 and solder a wire link into its place.
+The original schematic made the dongle more sensitive: the shield of the USB socket was connected through C3 (10 nF) to **VCC** and through R3 (2 MΩ) to GND. Interference picked up by the cable shield was fed straight into the 5 V supply of the FT232RL. 
 
-**Fix:**
+![USB shield wiring in the original schematic](resources/ir-dongle/usb-shield-old.png)
 
-* Shield to GND (see above). On its own this did not reduce the number of disconnects, but it is required for the cable shield to work.
-* I replaced the old 5 m printer cable with a double shielded USB 2.0 cable (foil and braid) with a ferrite at the host end, and added a clip-on ferrite at the dongle end. Since then there have been no disconnects at all.
+*Original schematic: shield pins 5/6 of J1 to VCC through C3, to GND through R3.*
 
-**If the problem persists:**
-
-* Keep the USB cable as short as possible and away from mains cables. Cross them at right angles where unavoidable.
-* Fix the cause at the source with an RC snubber (e.g. KEMET PMR209, 100 Ω + 100 nF, 250 VAC) across the pump output terminals. This is mains work: have an electrician do it.
-* As a temporary test, set the circulation pump to continuous mode (EMS-ESP `dhw.circmode` = `continuous`). If the disconnects stop, the pump is confirmed as the source.
-
-The same switching spikes also caused occasional dropouts of another USB serial adapter on the same host (RS485 to the inverter). Both were fixed by the cable and ferrite change.
+This is fixed in the current schematic: the shield is connected directly to GND, R3 is gone, and C3 stays as an additional 10 nF capacitor between VCC and GND. On an existing board, desolder R3 and solder a wire link into its place.

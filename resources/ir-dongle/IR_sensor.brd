@@ -6,7 +6,7 @@
 <setting alwaysvectorfont="no"/>
 <setting verticaltext="up"/>
 </settings>
-<grid distance="1.27" unitdist="mm" unit="mil" style="lines" multiple="1" display="yes" altdistance="5" altunitdist="mil" altunit="mil"/>
+<grid distance="1" unitdist="mm" unit="mm" style="lines" multiple="1" display="yes" altdistance="0.5" altunitdist="mil" altunit="mil"/>
 <layers>
 <layer number="1" name="Top" color="4" fill="1" visible="yes" active="yes"/>
 <layer number="2" name="Route2" color="16" fill="1" visible="no" active="no"/>
@@ -34,7 +34,7 @@
 <layer number="24" name="bOrigins" color="15" fill="1" visible="yes" active="yes"/>
 <layer number="25" name="tNames" color="7" fill="1" visible="yes" active="yes"/>
 <layer number="26" name="bNames" color="7" fill="1" visible="yes" active="yes"/>
-<layer number="27" name="tValues" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="27" name="tValues" color="7" fill="1" visible="no" active="yes"/>
 <layer number="28" name="bValues" color="7" fill="1" visible="no" active="yes"/>
 <layer number="29" name="tStop" color="7" fill="3" visible="no" active="yes"/>
 <layer number="30" name="bStop" color="7" fill="6" visible="no" active="yes"/>
@@ -52,10 +52,10 @@
 <layer number="42" name="bRestrict" color="1" fill="10" visible="yes" active="yes"/>
 <layer number="43" name="vRestrict" color="2" fill="10" visible="no" active="yes"/>
 <layer number="44" name="Drills" color="7" fill="1" visible="no" active="yes"/>
-<layer number="45" name="Holes" color="7" fill="1" visible="no" active="yes"/>
+<layer number="45" name="Holes" color="7" fill="1" visible="yes" active="yes"/>
 <layer number="46" name="Milling" color="3" fill="1" visible="no" active="yes"/>
 <layer number="47" name="Measures" color="7" fill="1" visible="no" active="yes"/>
-<layer number="48" name="Document" color="7" fill="1" visible="no" active="yes"/>
+<layer number="48" name="Document" color="7" fill="1" visible="yes" active="yes"/>
 <layer number="49" name="Reference" color="7" fill="1" visible="no" active="yes"/>
 <layer number="50" name="dxf" color="7" fill="1" visible="no" active="no"/>
 <layer number="51" name="tDocu" color="7" fill="1" visible="yes" active="yes"/>
@@ -177,12 +177,10 @@
 <wire x1="-13.5" y1="-62.5" x2="-17.5" y2="-58.5" width="0" layer="20" curve="-90"/>
 <wire x1="-17.5" y1="-58.5" x2="-17.5" y2="58.5" width="0" layer="20"/>
 <wire x1="-17.5" y1="58.5" x2="-13.5" y2="62.5" width="0" layer="20" curve="-90"/>
-<hole x="10.5" y="48.5" drill="2"/>
-<hole x="-10.5" y="48.5" drill="2"/>
-<hole x="10.5" y="-48.5" drill="2"/>
-<hole x="-10.5" y="-48.5" drill="2"/>
-<hole x="10.5" y="-55.5" drill="5"/>
-<hole x="-10.5" y="55.5" drill="5"/>
+<wire x1="-25" y1="-80" x2="-25" y2="80" width="0" layer="20"/>
+<wire x1="-25" y1="80" x2="25" y2="80" width="0" layer="20"/>
+<wire x1="25" y1="80" x2="25" y2="-80" width="0" layer="20"/>
+<wire x1="25" y1="-80" x2="-25" y2="-80" width="0" layer="20"/>
 </plain>
 <libraries>
 <library name="CUSTOM_COMPONENTS">
@@ -327,6 +325,8 @@
 <wire x1="1.5748" y1="-1.27" x2="1.5748" y2="1.27" width="0.2032" layer="51"/>
 <wire x1="-2.032" y1="0" x2="-1.7891" y2="0.9634" width="0.2032" layer="51" curve="-28.301701" cap="flat"/>
 <wire x1="-2.032" y1="0" x2="-1.7306" y2="-1.065" width="0.2032" layer="51" curve="31.60822" cap="flat"/>
+<wire x1="0" y1="-1.5" x2="0" y2="1.5" width="0.254" layer="48"/>
+<wire x1="-1.5" y1="0" x2="1.5" y2="0" width="0.254" layer="48"/>
 </package>
 <package name="TSSOP-28-BL">
 <smd name="8" x="3.775" y="-0.325" dx="2.5" dy="0.32" layer="16" rot="R180"/>
@@ -415,6 +415,21 @@
 <pad name="2" x="1.23" y="0" drill="0.8" diameter="1.9"/>
 <text x="0" y="1.27" size="0.6096" layer="25" font="vector" ratio="20" align="bottom-center">&gt;NAME</text>
 <text x="0" y="-1.524" size="0.6096" layer="27" font="vector" ratio="20" align="top-center">&gt;VALUE</text>
+</package>
+<package name="HOLE_3MM">
+<hole x="0" y="0" drill="3"/>
+<wire x1="-1.5" y1="0" x2="1.5" y2="0" width="0.254" layer="48"/>
+<wire x1="0" y1="-1.5" x2="0" y2="1.5" width="0.254" layer="48"/>
+</package>
+<package name="HOLE_5MM">
+<hole x="0" y="0" drill="5"/>
+<wire x1="0" y1="-2.5" x2="0" y2="2.5" width="0.254" layer="48"/>
+<wire x1="-2.5" y1="0" x2="2.5" y2="0" width="0.254" layer="48"/>
+</package>
+<package name="HOLE_2MM">
+<hole x="0" y="0" drill="2"/>
+<wire x1="0" y1="-1" x2="0" y2="1" width="0.254" layer="48"/>
+<wire x1="-1" y1="0" x2="1" y2="0" width="0.254" layer="48"/>
 </package>
 </packages>
 </library>
@@ -631,14 +646,6 @@ design rules under a new name.</description>
 <attribute name="NAME" x="-6.02" y="-46.71" size="0.6096" layer="25" font="vector" ratio="20"/>
 <attribute name="VALUE" x="2.87" y="-65.456" size="0.6096" layer="27" font="vector" ratio="20"/>
 </element>
-<element name="C3" library="CUSTOM_COMPONENTS" package="CAP-PTH-5MM" value="10nF" x="8.89" y="-40.64" smashed="yes" rot="R270">
-<attribute name="NAME" x="10.16" y="-40.64" size="0.6096" layer="25" font="vector" ratio="20" rot="R270" align="bottom-center"/>
-<attribute name="VALUE" x="7.366" y="-40.64" size="0.6096" layer="27" font="vector" ratio="20" rot="R270" align="top-center"/>
-</element>
-<element name="R3" library="CUSTOM_COMPONENTS" package="AXIAL-0.3" value="2M" x="12.7" y="-40.64" smashed="yes" rot="R270">
-<attribute name="NAME" x="13.716" y="-40.64" size="0.6096" layer="25" font="vector" ratio="20" rot="R270" align="bottom-center"/>
-<attribute name="VALUE" x="11.684" y="-40.64" size="0.6096" layer="27" font="vector" ratio="20" rot="R270" align="top-center"/>
-</element>
 <element name="R7" library="CUSTOM_COMPONENTS" package="AXIAL-0.3" value="13K" x="-8.89" y="-20.32" smashed="yes" rot="R90">
 <attribute name="NAME" x="-9.906" y="-20.32" size="0.6096" layer="25" font="vector" ratio="20" rot="R90" align="bottom-center"/>
 <attribute name="VALUE" x="-7.874" y="-20.32" size="0.6096" layer="27" font="vector" ratio="20" rot="R90" align="top-center"/>
@@ -707,22 +714,27 @@ design rules under a new name.</description>
 <attribute name="NAME" x="2.54" y="-39.37" size="0.6096" layer="25" font="vector" ratio="20" align="bottom-center"/>
 <attribute name="VALUE" x="2.54" y="-42.164" size="0.6096" layer="27" font="vector" ratio="20" align="top-center"/>
 </element>
+<element name="U$7" library="CUSTOM_COMPONENTS" package="HOLE_3MM" value="" x="-17.5" y="72.5" smashed="yes"/>
+<element name="U$8" library="CUSTOM_COMPONENTS" package="HOLE_3MM" value="" x="17.5" y="72.5" smashed="yes"/>
+<element name="U$9" library="CUSTOM_COMPONENTS" package="HOLE_3MM" value="" x="17.5" y="-72.5" smashed="yes"/>
+<element name="U$10" library="CUSTOM_COMPONENTS" package="HOLE_3MM" value="" x="-17.5" y="-72.5" smashed="yes"/>
+<element name="U$14" library="CUSTOM_COMPONENTS" package="HOLE_5MM" value="" x="-10.5" y="55.5" smashed="yes"/>
+<element name="U$22" library="CUSTOM_COMPONENTS" package="HOLE_5MM" value="" x="10.5" y="-55.5" smashed="yes"/>
+<element name="U$23" library="CUSTOM_COMPONENTS" package="HOLE_2MM" value="" x="-10.5" y="48.5" smashed="yes"/>
+<element name="U$27" library="CUSTOM_COMPONENTS" package="HOLE_2MM" value="" x="10.5" y="48.5" smashed="yes"/>
+<element name="U$28" library="CUSTOM_COMPONENTS" package="HOLE_2MM" value="" x="10.5" y="-48.5" smashed="yes"/>
+<element name="U$29" library="CUSTOM_COMPONENTS" package="HOLE_2MM" value="" x="-10.5" y="-48.5" smashed="yes"/>
 </elements>
 <signals>
 <signal name="GND">
-<polygon width="0.6096" layer="16">
-<vertex x="-13.5" y="-62.5"/>
-<vertex x="13.5" y="-62.5" curve="90"/>
-<vertex x="17.5" y="-58.5"/>
-<vertex x="17.5" y="58.5" curve="90"/>
-<vertex x="13.5" y="62.5"/>
-<vertex x="-13.5" y="62.5" curve="90"/>
-<vertex x="-17.5" y="58.5"/>
-<vertex x="-17.5" y="-58.5" curve="90"/>
+<polygon width="0.6096" layer="16" orphans="yes">
+<vertex x="-25" y="-80"/>
+<vertex x="25" y="-80"/>
+<vertex x="25" y="80"/>
+<vertex x="-25" y="80"/>
 </polygon>
 <contactref element="C7" pad="2"/>
 <contactref element="C8" pad="2"/>
-<contactref element="R3" pad="P$1"/>
 <via x="-3.81" y="21.59" extent="1-16" drill="0.8" diameter="1.9"/>
 <via x="-11.43" y="21.59" extent="1-16" drill="0.8" diameter="1.9"/>
 <contactref element="U1" pad="11"/>
@@ -758,14 +770,16 @@ design rules under a new name.</description>
 <wire x1="0.035" y1="-21.205" x2="-1.655" y2="-21.205" width="0.3048" layer="16"/>
 <wire x1="-1.655" y1="-21.205" x2="-2.54" y2="-20.32" width="0.3048" layer="16"/>
 <wire x1="0.035" y1="-21.855" x2="-2.17" y2="-21.855" width="0.3048" layer="16"/>
-<wire x1="0.035" y1="-24.455" x2="1.707" y2="-24.455" width="0.3048" layer="16"/>
-<wire x1="1.707" y1="-24.455" x2="2.54" y2="-23.622" width="0.3048" layer="16"/>
-<wire x1="0.035" y1="-26.405" x2="0.035" y2="-24.455" width="0" layer="19" extent="16-16"/>
+<wire x1="0.035" y1="-24.455" x2="1.6943" y2="-24.455" width="0.3048" layer="16"/>
+<wire x1="1.6943" y1="-24.455" x2="2.3241" y2="-23.8252" width="0.3048" layer="16"/>
+<wire x1="2.3241" y1="-23.8252" x2="2.3241" y2="-22.2851" width="0.254" layer="16"/>
+<wire x1="2.3241" y1="-22.2851" x2="1.894" y2="-21.855" width="0.254" layer="16"/>
+<contactref element="J1" pad="6"/>
+<contactref element="J1" pad="5"/>
 </signal>
 <signal name="VCC">
 <contactref element="D1" pad="A"/>
 <contactref element="C7" pad="1"/>
-<contactref element="C3" pad="1"/>
 <contactref element="R7" pad="P$2"/>
 <contactref element="U1" pad="4"/>
 <via x="12.7" y="0" extent="1-16" drill="0.8" diameter="1.9"/>
@@ -804,7 +818,6 @@ design rules under a new name.</description>
 <wire x1="8.89" y1="8.89" x2="10.795" y2="8.89" width="1.27" layer="16"/>
 <wire x1="10.795" y1="8.89" x2="12.7" y2="6.985" width="1.27" layer="16"/>
 <wire x1="2.54" y1="-35.56" x2="8.89" y2="-35.56" width="1.27" layer="16"/>
-<wire x1="8.89" y1="-35.56" x2="8.89" y2="-38.14" width="1.27" layer="16"/>
 <wire x1="-6.35" y1="-35.56" x2="-5.08" y2="-36.83" width="1.27" layer="16"/>
 <wire x1="-5.08" y1="-36.83" x2="-5.08" y2="-41.91" width="1.27" layer="16"/>
 <wire x1="-5.08" y1="-41.91" x2="-6.35" y2="-43.18" width="1.27" layer="16"/>
@@ -919,21 +932,8 @@ design rules under a new name.</description>
 <contactref element="U2" pad="23"/>
 <wire x1="-3.429" y1="-23.241" x2="-2.413" y2="-23.241" width="1.27" layer="16"/>
 <wire x1="-5.08" y1="-21.59" x2="-3.429" y2="-23.241" width="1.27" layer="16"/>
-<wire x1="0.035" y1="-23.155" x2="-2.327" y2="-23.155" width="0.3048" layer="16"/>
 <wire x1="-2.327" y1="-23.155" x2="-2.413" y2="-23.241" width="0.3048" layer="16"/>
-</signal>
-<signal name="N$12">
-<contactref element="J1" pad="5"/>
-<contactref element="J1" pad="6"/>
-<contactref element="C3" pad="2"/>
-<contactref element="R3" pad="P$2"/>
-<wire x1="-6.02" y1="-53.22" x2="-3.36" y2="-55.88" width="1.27" layer="16"/>
-<wire x1="3.36" y1="-55.88" x2="6.02" y2="-53.22" width="1.27" layer="16"/>
-<wire x1="-3.36" y1="-55.88" x2="3.36" y2="-55.88" width="1.27" layer="16"/>
-<wire x1="6.02" y1="-53.22" x2="6.02" y2="-46.01" width="1.27" layer="16"/>
-<wire x1="6.02" y1="-46.01" x2="8.89" y2="-43.14" width="1.27" layer="16"/>
-<wire x1="8.89" y1="-43.14" x2="11.39" y2="-43.14" width="1.27" layer="16"/>
-<wire x1="11.39" y1="-43.14" x2="12.7" y2="-44.45" width="1.27" layer="16"/>
+<wire x1="0.035" y1="-23.155" x2="-2.327" y2="-23.155" width="0.3048" layer="16"/>
 </signal>
 <signal name="N$13">
 <contactref element="R7" pad="P$1"/>
@@ -1004,15 +1004,14 @@ design rules under a new name.</description>
 <approved hash="5,16,6882930371a9fe41"/>
 <approved hash="5,16,a305fe6f2cc4c7a7"/>
 <approved hash="5,16,0c0fa047d49aa109"/>
-<approved hash="21,19,09fa0bf80bf809fa"/>
 <approved hash="5,16,1df27ead644cc3fa"/>
-<approved hash="5,16,0ba3b378d99e1ee3"/>
 <approved hash="5,16,a6b83153d60a4538"/>
-<approved hash="5,16,641d18839eeafb89"/>
-<approved hash="5,16,5e7ad296420c4b4e"/>
-<approved hash="5,16,daf45f16513f3da8"/>
 <approved hash="5,16,2f77f1a827ea81aa"/>
 <approved hash="5,16,bf5243b84c576de5"/>
+<approved hash="5,16,f75c7124cafad6c2"/>
+<approved hash="5,16,5b5bf822f60430d4"/>
+<approved hash="5,16,fb341f5656ff2dc9"/>
+<approved hash="5,16,597ac2b4420c58ee"/>
 </errors>
 </board>
 </drawing>

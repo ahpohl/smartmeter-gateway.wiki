@@ -286,23 +286,6 @@
 <text x="-9.525" y="0" size="0.6096" layer="25" font="vector" ratio="20" rot="R90" align="bottom-center">&gt;NAME</text>
 <text x="10.16" y="0" size="0.6096" layer="27" font="vector" ratio="20" rot="R90" align="bottom-center">&gt;VALUE</text>
 </package>
-<package name="1206" urn="urn:adsk.eagle:footprint:37399/1" locally_modified="yes">
-<description>&lt;p&gt;&lt;b&gt;Generic 3216 (1206) package&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;0.2mm courtyard excess rounded to nearest 0.05mm.&lt;/p&gt;</description>
-<wire x1="-2.4" y1="1.1" x2="2.4" y2="1.1" width="0.0508" layer="39"/>
-<wire x1="2.4" y1="-1.1" x2="-2.4" y2="-1.1" width="0.0508" layer="39"/>
-<wire x1="-2.4" y1="-1.1" x2="-2.4" y2="1.1" width="0.0508" layer="39"/>
-<wire x1="2.4" y1="1.1" x2="2.4" y2="-1.1" width="0.0508" layer="39"/>
-<wire x1="-0.965" y1="0.787" x2="0.965" y2="0.787" width="0.1016" layer="51"/>
-<wire x1="-0.965" y1="-0.787" x2="0.965" y2="-0.787" width="0.1016" layer="51"/>
-<smd name="1" x="-1.4" y="0" dx="1.6" dy="1.8" layer="1"/>
-<smd name="2" x="1.4" y="0" dx="1.6" dy="1.8" layer="1"/>
-<text x="0" y="1.143" size="0.6096" layer="25" font="vector" ratio="20" align="bottom-center">&gt;NAME</text>
-<text x="0" y="-1.143" size="0.6096" layer="27" font="vector" ratio="20" align="top-center">&gt;VALUE</text>
-<rectangle x1="-1.7018" y1="-0.8509" x2="-0.9517" y2="0.8491" layer="51"/>
-<rectangle x1="0.9517" y1="-0.8491" x2="1.7018" y2="0.8509" layer="51"/>
-<rectangle x1="-0.1999" y1="-0.4001" x2="0.1999" y2="0.4001" layer="35"/>
-</package>
 <package name="LED_3MM_R">
 <pad name="A" x="-1.27" y="-3.81" drill="0.8" diameter="1.9"/>
 <pad name="K" x="1.27" y="-3.81" drill="0.8" diameter="1.9"/>
@@ -318,6 +301,8 @@
 <wire x1="1.5748" y1="-1.27" x2="1.5748" y2="1.27" width="0.2032" layer="51"/>
 <wire x1="-2.032" y1="0" x2="-1.7891" y2="0.9634" width="0.2032" layer="51" curve="-28.301701" cap="flat"/>
 <wire x1="-2.032" y1="0" x2="-1.7306" y2="-1.065" width="0.2032" layer="51" curve="31.60822" cap="flat"/>
+<wire x1="0" y1="-1.5" x2="0" y2="1.5" width="0.254" layer="48"/>
+<wire x1="-1.5" y1="0" x2="1.5" y2="0" width="0.254" layer="48"/>
 </package>
 <package name="CPOL-RADIAL-2.5MM-5MM" urn="urn:adsk.eagle:footprint:37396/1" locally_modified="yes">
 <description>2.5 mm spaced PTHs with 5 mm diameter outline and standard solder mask</description>
@@ -548,6 +533,23 @@
 <pad name="2" x="1.23" y="0" drill="0.8" diameter="1.9"/>
 <text x="0" y="1.27" size="0.6096" layer="25" font="vector" ratio="20" align="bottom-center">&gt;NAME</text>
 <text x="0" y="-1.524" size="0.6096" layer="27" font="vector" ratio="20" align="top-center">&gt;VALUE</text>
+</package>
+<package name="1206" urn="urn:adsk.eagle:footprint:37399/1" locally_modified="yes">
+<description>&lt;p&gt;&lt;b&gt;Generic 3216 (1206) package&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;0.2mm courtyard excess rounded to nearest 0.05mm.&lt;/p&gt;</description>
+<wire x1="-2.4" y1="1.1" x2="2.4" y2="1.1" width="0.0508" layer="40"/>
+<wire x1="2.4" y1="-1.1" x2="-2.4" y2="-1.1" width="0.0508" layer="40"/>
+<wire x1="-2.4" y1="-1.1" x2="-2.4" y2="1.1" width="0.0508" layer="40"/>
+<wire x1="2.4" y1="1.1" x2="2.4" y2="-1.1" width="0.0508" layer="40"/>
+<wire x1="-0.965" y1="0.787" x2="0.965" y2="0.787" width="0.1016" layer="52"/>
+<wire x1="-0.965" y1="-0.787" x2="0.965" y2="-0.787" width="0.1016" layer="52"/>
+<smd name="1" x="-1.4" y="0" dx="1.6" dy="1.8" layer="16" rot="R180"/>
+<smd name="2" x="1.4" y="0" dx="1.6" dy="1.8" layer="16" rot="R180"/>
+<text x="0" y="1.143" size="0.6096" layer="26" font="vector" ratio="20" rot="MR0" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-1.143" size="0.6096" layer="27" font="vector" ratio="20" align="top-center">&gt;VALUE</text>
+<rectangle x1="-1.7018" y1="-0.8509" x2="-0.9517" y2="0.8491" layer="52"/>
+<rectangle x1="0.9517" y1="-0.8491" x2="1.7018" y2="0.8509" layer="52"/>
+<rectangle x1="-0.1999" y1="-0.4001" x2="0.1999" y2="0.4001" layer="35"/>
 </package>
 </packages>
 <symbols>
@@ -1288,10 +1290,6 @@ Allows current flow when high potential at base.</description>
 <part name="R8" library="CUSTOM_COMPONENTS" deviceset="RESISTOR" device="PTH" value="270R"/>
 <part name="U$21" library="CUSTOM_COMPONENTS" deviceset="GND" device=""/>
 <part name="J1" library="CUSTOM_COMPONENTS" deviceset="USB-B" device="PTH"/>
-<part name="C3" library="CUSTOM_COMPONENTS" deviceset="CAP" device="PTH-5MM" value="10nF"/>
-<part name="R3" library="CUSTOM_COMPONENTS" deviceset="RESISTOR" device="PTH" value="2M"/>
-<part name="U$24" library="CUSTOM_COMPONENTS" deviceset="VCC" device=""/>
-<part name="U$25" library="CUSTOM_COMPONENTS" deviceset="GND" device=""/>
 <part name="R7" library="CUSTOM_COMPONENTS" deviceset="RESISTOR" device="PTH" value="13K"/>
 <part name="U$26" library="CUSTOM_COMPONENTS" deviceset="VCC" device=""/>
 <part name="U$4" library="CUSTOM_COMPONENTS" deviceset="GND" device=""/>
@@ -1313,6 +1311,7 @@ Allows current flow when high potential at base.</description>
 <part name="U$5" library="CUSTOM_COMPONENTS" deviceset="GND" device=""/>
 <part name="U$6" library="CUSTOM_COMPONENTS" deviceset="VCC" device=""/>
 <part name="C1" library="CUSTOM_COMPONENTS" deviceset="CAP" device="PTH2.5MM" value="10nF"/>
+<part name="U$25" library="CUSTOM_COMPONENTS" deviceset="GND" device=""/>
 </parts>
 <sheets>
 <sheet>
@@ -1377,20 +1376,6 @@ Allows current flow when high potential at base.</description>
 <instance part="J1" gate="G$1" x="-25.4" y="104.14" smashed="yes">
 <attribute name="NAME" x="-30.48" y="110.236" size="1.778" layer="95"/>
 <attribute name="VALUE" x="-30.48" y="95.504" size="1.778" layer="96" align="top-left"/>
-</instance>
-<instance part="C3" gate="G$1" x="-12.7" y="104.14" smashed="yes">
-<attribute name="NAME" x="-11.176" y="107.061" size="1.778" layer="95"/>
-<attribute name="VALUE" x="-11.176" y="101.981" size="1.778" layer="96"/>
-</instance>
-<instance part="R3" gate="G$1" x="-12.7" y="91.44" smashed="yes" rot="R90">
-<attribute name="NAME" x="-14.224" y="91.44" size="1.778" layer="95" rot="R90" align="bottom-center"/>
-<attribute name="VALUE" x="-11.176" y="91.44" size="1.778" layer="96" rot="R90" align="top-center"/>
-</instance>
-<instance part="U$24" gate="G$1" x="-12.7" y="114.3" smashed="yes">
-<attribute name="VALUE" x="-15.24" y="111.76" size="1.778" layer="96" rot="R90"/>
-</instance>
-<instance part="U$25" gate="G$1" x="-12.7" y="81.28" smashed="yes">
-<attribute name="VALUE" x="-15.24" y="78.74" size="1.778" layer="96"/>
 </instance>
 <instance part="R7" gate="G$1" x="33.02" y="71.12" smashed="yes" rot="R90">
 <attribute name="NAME" x="31.496" y="71.12" size="1.778" layer="95" rot="R90" align="bottom-center"/>
@@ -1476,6 +1461,9 @@ Allows current flow when high potential at base.</description>
 <attribute name="NAME" x="-41.656" y="101.981" size="1.778" layer="95"/>
 <attribute name="VALUE" x="-41.656" y="96.901" size="1.778" layer="96"/>
 </instance>
+<instance part="U$25" gate="G$1" x="-12.7" y="93.98" smashed="yes">
+<attribute name="VALUE" x="-15.24" y="91.44" size="1.778" layer="96"/>
+</instance>
 </instances>
 <busses>
 </busses>
@@ -1538,11 +1526,6 @@ Allows current flow when high potential at base.</description>
 <pinref part="U$21" gate="G$1" pin="GND"/>
 </segment>
 <segment>
-<pinref part="R3" gate="G$1" pin="1"/>
-<pinref part="U$25" gate="G$1" pin="GND"/>
-<wire x1="-12.7" y1="86.36" x2="-12.7" y2="83.82" width="0.1524" layer="91"/>
-</segment>
-<segment>
 <pinref part="U$4" gate="G$1" pin="GND"/>
 <wire x1="2.54" y1="78.74" x2="2.54" y2="76.2" width="0.1524" layer="91"/>
 <pinref part="R4" gate="G$1" pin="CW"/>
@@ -1565,6 +1548,12 @@ Allows current flow when high potential at base.</description>
 <wire x1="-43.18" y1="96.52" x2="-43.18" y2="93.98" width="0.1524" layer="91"/>
 <pinref part="C1" gate="G$1" pin="2"/>
 <junction x="-43.18" y="96.52"/>
+</segment>
+<segment>
+<pinref part="J1" gate="G$1" pin="SHIELD"/>
+<wire x1="-17.78" y1="99.06" x2="-12.7" y2="99.06" width="0.1524" layer="91"/>
+<pinref part="U$25" gate="G$1" pin="GND"/>
+<wire x1="-12.7" y1="96.52" x2="-12.7" y2="99.06" width="0.1524" layer="91"/>
 </segment>
 </net>
 <net name="VCC" class="0">
@@ -1617,11 +1606,6 @@ Allows current flow when high potential at base.</description>
 <pinref part="U2" gate="G$1" pin="VCCIO"/>
 <pinref part="U2" gate="G$1" pin="VCC"/>
 <pinref part="C6" gate="G$1" pin="+"/>
-</segment>
-<segment>
-<pinref part="C3" gate="G$1" pin="1"/>
-<pinref part="U$24" gate="G$1" pin="VCC"/>
-<wire x1="-12.7" y1="109.22" x2="-12.7" y2="111.76" width="0.1524" layer="91"/>
 </segment>
 <segment>
 <pinref part="R7" gate="G$1" pin="2"/>
@@ -1734,17 +1718,6 @@ Allows current flow when high potential at base.</description>
 <pinref part="R8" gate="G$1" pin="1"/>
 <wire x1="83.82" y1="50.8" x2="93.98" y2="50.8" width="0.1524" layer="91"/>
 <pinref part="U2" gate="G$1" pin="CBUS0"/>
-</segment>
-</net>
-<net name="N$12" class="0">
-<segment>
-<pinref part="J1" gate="G$1" pin="SHIELD"/>
-<wire x1="-17.78" y1="99.06" x2="-12.7" y2="99.06" width="0.1524" layer="91"/>
-<pinref part="C3" gate="G$1" pin="2"/>
-<wire x1="-12.7" y1="99.06" x2="-12.7" y2="101.6" width="0.1524" layer="91"/>
-<pinref part="R3" gate="G$1" pin="2"/>
-<wire x1="-12.7" y1="96.52" x2="-12.7" y2="99.06" width="0.1524" layer="91"/>
-<junction x="-12.7" y="99.06"/>
 </segment>
 </net>
 <net name="N$13" class="0">
